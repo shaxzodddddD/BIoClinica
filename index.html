@@ -1,0 +1,2295 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧬 BioEmpiriaV13 ULTRA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e0a;
+            color: #e8f5e9;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ===== CHAP MENYU ===== */
+        .sidebar {
+            width: 220px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0d180d, #1a231a);
+            border-right: 1px solid #2a3a2a;
+            padding: 20px 12px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        .sidebar .logo {
+            font-size: 20px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a3a2a;
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .sidebar .logo small { font-size: 11px; -webkit-text-fill-color: #6a8a6a; }
+
+        .sidebar .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #6a8a6a;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 2px;
+            text-decoration: none;
+        }
+        .sidebar .nav-item:hover {
+            background: rgba(76,175,80,0.05);
+            color: #a5d6a7;
+        }
+        .sidebar .nav-item.active {
+            background: rgba(76,175,80,0.08);
+            color: #66bb6a;
+            border: 1px solid rgba(76,175,80,0.15);
+        }
+        .sidebar .nav-item i { width: 20px; font-size: 16px; color: #4caf50; }
+        .sidebar .nav-item .badge {
+            margin-left: auto;
+            font-size: 10px;
+            background: #2a3a2a;
+            padding: 1px 8px;
+            border-radius: 12px;
+            color: #6a8a6a;
+        }
+
+        .sidebar .user-section {
+            padding: 12px 14px;
+            border-top: 1px solid #2a3a2a;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .sidebar .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            border: 2px solid #4caf50;
+            color: white;
+            margin: 0 auto 6px;
+        }
+        .sidebar .user-name { font-size: 13px; font-weight: 600; }
+        .sidebar .user-balance { color: #ffb300; font-size: 12px; }
+
+        /* ===== ASOSIY KONTENT ===== */
+        .main-content {
+            margin-left: 220px;
+            padding: 20px 30px;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a3a2a;
+        }
+        .topbar .page-title { font-size: 22px; font-weight: 700; }
+        .topbar .page-title span { color: #4caf50; }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .topbar-right .lang-select {
+            background: #0a0e0a;
+            border: 1px solid #2a3a2a;
+            border-radius: 8px;
+            padding: 4px 8px;
+            color: #e8f5e9;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .topbar-right .lang-select:focus { outline: none; border-color: #4caf50; }
+        .topbar-right .currency-select {
+            background: #0a0e0a;
+            border: 1px solid #2a3a2a;
+            border-radius: 8px;
+            padding: 4px 8px;
+            color: #e8f5e9;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .topbar-right .currency-select:focus { outline: none; border-color: #ffb300; }
+
+        .btn {
+            padding: 6px 18px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary { background: linear-gradient(135deg, #4caf50, #2e7d32); color: #0a0e0a; }
+        .btn-primary:hover { transform: scale(1.03); box-shadow: 0 0 30px rgba(76,175,80,0.2); }
+        .btn-danger { background: #ef5350; color: white; }
+        .btn-danger:hover { background: #c62828; }
+        .btn-gold { background: linear-gradient(135deg, #ffb300, #f9a825); color: #0a0e0a; }
+        .btn-gold:hover { transform: scale(1.03); box-shadow: 0 0 30px rgba(255,179,0,0.2); }
+        .btn-ceo { background: linear-gradient(135deg, #ff6b6b, #ee5a24); color: white; }
+        .btn-ceo:hover { transform: scale(1.03); box-shadow: 0 0 30px rgba(238,90,36,0.3); }
+        .btn-outline { background: transparent; color: #a5d6a7; border: 1px solid #2a3a2a; }
+        .btn-outline:hover { background: rgba(255,255,255,0.03); }
+        .btn-sm { padding: 4px 12px; font-size: 11px; }
+        .hidden { display: none !important; }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin: 16px 0;
+        }
+        .stat-card {
+            background: linear-gradient(145deg, #0a0e0a, #111811);
+            border: 1px solid #2a3a2a;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover { border-color: #4caf50; transform: translateY(-2px); }
+        .stat-value { font-size: 22px; font-weight: 800; color: #66bb6a; }
+        .stat-label { color: #6a8a6a; font-size: 12px; margin-top: 2px; }
+        .stat-icon { font-size: 20px; display: block; margin-bottom: 2px; }
+
+        /* ===== CHARTS ===== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+        .chart-card {
+            background: linear-gradient(145deg, #0a0e0a, #111811);
+            border: 1px solid #2a3a2a;
+            border-radius: 12px;
+            padding: 14px;
+        }
+        .chart-card h4 { font-size: 13px; margin-bottom: 8px; color: #6a8a6a; }
+        .chart-container { height: 100px; }
+
+        /* ===== SECTION CONTENT ===== */
+        .section-content { display: none; animation: fadeIn 0.3s ease; padding: 10px 0; }
+        .section-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section-content h3 { font-size: 18px; margin-bottom: 6px; color: #e8f5e9; }
+        .section-content h3 i { color: #4caf50; margin-right: 8px; }
+        .section-content p.sub { color: #6a8a6a; font-size: 13px; margin-bottom: 12px; }
+
+        /* ===== CHAT ===== */
+        .chat-container {
+            background: #0a0e0a;
+            border: 1px solid #2a3a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+        .chat-header {
+            padding: 10px 16px;
+            border-bottom: 1px solid #2a3a2a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.2);
+        }
+        .chat-header .online { color: #4caf50; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .chat-header .online::before { content: ''; width: 6px; height: 6px; background: #4caf50; border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .chat-messages { height: 280px; overflow-y: auto; padding: 14px 16px; }
+        .chat-msg { margin-bottom: 10px; padding: 8px 14px; border-radius: 10px; max-width: 85%; word-wrap: break-word; }
+        .chat-msg.user { background: #2e7d32; margin-left: auto; }
+        .chat-msg.ai { background: #1a2a1a; border-left: 3px solid #4caf50; }
+        .chat-msg .sender { font-size: 10px; color: #6a8a6a; margin-bottom: 2px; font-weight: 600; }
+        .chat-msg .time { font-size: 9px; color: #6a8a6a; margin-top: 4px; display: block; }
+        .chat-input { display: flex; gap: 8px; padding: 10px 16px; border-top: 1px solid #2a3a2a; }
+        .chat-input input { flex: 1; background: #0a0e0a; border: 1px solid #2a3a2a; border-radius: 8px; padding: 8px 12px; color: #e8f5e9; outline: none; font-size: 13px; }
+        .chat-input input:focus { border-color: #4caf50; }
+        .ai-thinking { display: inline-block; animation: think 1s ease-in-out infinite; }
+        @keyframes think { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* ===== GRIDS ===== */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 12px 0;
+        }
+        .doctor-card {
+            background: linear-gradient(145deg, #0a0e0a, #111811);
+            border: 1px solid #2a3a2a;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .doctor-card:hover { border-color: #4caf50; transform: translateY(-3px); }
+        .doctor-card .doc-avatar { font-size: 36px; }
+        .doctor-card .doc-name { font-size: 15px; font-weight: 700; }
+        .doctor-card .doc-specialty { color: #6a8a6a; font-size: 12px; }
+        .doctor-card .doc-price { color: #ffb300; font-size: 17px; font-weight: 800; margin: 6px 0; }
+        .doctor-card .btn { width: 100%; margin-top: 6px; }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 12px 0;
+        }
+        .package-card {
+            background: linear-gradient(145deg, #0a0e0a, #111811);
+            border: 1px solid #2a3a2a;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .package-card:hover { border-color: #ffb300; transform: translateY(-3px); }
+        .package-card .price { color: #ffb300; font-size: 18px; font-weight: 800; }
+        .package-card .name { font-size: 14px; font-weight: 600; margin: 4px 0; }
+        .package-card .desc { color: #6a8a6a; font-size: 11px; }
+        .package-card .btn { width: 100%; margin-top: 6px; }
+        .popular-badge { font-size: 8px; color: #ffb300; background: rgba(255,215,0,0.1); padding: 1px 8px; border-radius: 12px; border: 1px solid rgba(255,215,0,0.1); display: inline-block; }
+
+        .subscription-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 12px 0;
+        }
+        .subscription-card {
+            background: linear-gradient(145deg, #0a0e0a, #111811);
+            border: 2px solid #2a3a2a;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        .subscription-card:hover { border-color: #ffb300; transform: translateY(-3px); }
+        .subscription-card.popular { border-color: #ffb300; }
+        .subscription-card .sub-price { font-size: 24px; font-weight: 800; color: #66bb6a; }
+        .subscription-card .sub-name { font-size: 16px; font-weight: 700; margin: 6px 0; }
+        .subscription-card .sub-features { text-align: left; margin: 8px 0; }
+        .subscription-card .sub-features li { list-style: none; padding: 3px 0; color: #6a8a6a; font-size: 12px; display: flex; align-items: center; gap: 6px; }
+        .subscription-card .sub-features li i { color: #4caf50; }
+        .subscription-card .btn { width: 100%; margin-top: 6px; }
+        .popular-badge-pos { position: absolute; top: 6px; right: 6px; font-size: 7px; color: #ffb300; background: rgba(255,215,0,0.1); padding: 1px 8px; border-radius: 12px; border: 1px solid rgba(255,215,0,0.05); font-weight: 700; text-transform: uppercase; }
+
+        .token-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+        }
+        .token-card {
+            background: linear-gradient(145deg, #0a0e0a, #111811);
+            border: 1px solid #2a3a2a;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .token-card:hover { border-color: #ffb300; transform: translateY(-3px); }
+        .token-card .token-icon { font-size: 28px; display: block; }
+        .token-card .token-name { font-size: 12px; font-weight: 600; }
+        .token-card .token-value { color: #ffb300; font-size: 14px; font-weight: 800; }
+        .token-card .token-change { font-size: 10px; color: #4caf50; }
+        .token-card .token-change.down { color: #ef5350; }
+
+        .tournament-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin: 12px 0;
+        }
+        .tournament-card {
+            background: linear-gradient(145deg, #0a0e0a, #111811);
+            border: 1px solid #2a3a2a;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .tournament-card:hover { border-color: #ffb300; transform: translateY(-3px); }
+        .tournament-card .t-icon { font-size: 28px; }
+        .tournament-card .t-name { font-size: 15px; font-weight: 700; margin: 4px 0; }
+        .tournament-card .t-prize { color: #ffb300; font-size: 16px; font-weight: 800; }
+        .tournament-card .t-players { color: #6a8a6a; font-size: 11px; }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+        }
+        .achievement-card {
+            background: linear-gradient(145deg, #0a0e0a, #111811);
+            border: 1px solid #2a3a2a;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .achievement-card:hover { transform: scale(1.03); }
+        .achievement-card .ach-icon { font-size: 28px; }
+        .achievement-card .ach-name { font-size: 12px; font-weight: 600; margin-top: 2px; }
+        .achievement-card .ach-desc { font-size: 10px; color: #6a8a6a; }
+        .achievement-card.locked { opacity: 0.4; filter: grayscale(1); }
+        .achievement-card.unlocked { border-color: #ffb300; }
+
+        .health-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+        }
+        .health-card {
+            background: linear-gradient(145deg, #0a0e0a, #111811);
+            border: 1px solid #2a3a2a;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+        .health-card .h-icon { font-size: 24px; }
+        .health-card .h-value { font-size: 18px; font-weight: 800; color: #66bb6a; }
+        .health-card .h-label { color: #6a8a6a; font-size: 11px; margin-top: 2px; }
+
+        .health-input-group { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+        .health-input-group input { flex: 1; min-width: 80px; padding: 6px 10px; background: #0a0e0a; border: 1px solid #2a3a2a; border-radius: 8px; color: #e8f5e9; outline: none; font-size: 12px; }
+        .health-input-group input:focus { border-color: #4caf50; }
+
+        .community-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 12px 0; }
+        .post-card { background: linear-gradient(145deg, #0a0e0a, #111811); border: 1px solid #2a3a2a; border-radius: 12px; padding: 14px; transition: all 0.3s ease; }
+        .post-card:hover { border-color: #4caf50; }
+        .post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .post-avatar { width: 28px; height: 28px; border-radius: 50%; background: #2e7d32; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 12px; }
+        .post-author { font-weight: 600; font-size: 13px; }
+        .post-role { font-size: 10px; color: #6a8a6a; }
+        .post-time { font-size: 10px; color: #6a8a6a; margin-left: auto; }
+        .post-text { font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
+        .post-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+        .post-tags span { font-size: 10px; color: #66bb6a; background: rgba(76,175,80,0.06); padding: 1px 10px; border-radius: 12px; }
+        .post-actions { display: flex; gap: 12px; font-size: 12px; color: #6a8a6a; }
+        .post-actions span { cursor: pointer; transition: all 0.3s ease; }
+        .post-actions span:hover { color: #e8f5e9; }
+
+        .ranking-grid { display: grid; gap: 6px; margin: 12px 0; }
+        .ranking-item { display: flex; align-items: center; padding: 8px 12px; background: linear-gradient(145deg, #0a0e0a, #111811); border: 1px solid #2a3a2a; border-radius: 8px; transition: all 0.3s ease; }
+        .ranking-item:hover { border-color: #4caf50; transform: translateX(4px); }
+        .ranking-item .rank { color: #ffb300; font-weight: 700; font-size: 13px; width: 28px; }
+        .ranking-item .r-avatar { font-size: 20px; margin-right: 8px; }
+        .ranking-item .r-name { flex: 1; font-weight: 600; font-size: 13px; }
+        .ranking-item .r-score { color: #66bb6a; font-weight: 700; font-size: 13px; }
+        .ranking-item .gold { color: #ffb300; }
+        .ranking-item .silver { color: #c0c0c0; }
+        .ranking-item .bronze { color: #cd7f32; }
+
+        .admin-panel { background: linear-gradient(145deg, #0a0e0a, #111811); border: 1px solid #2a3a2a; border-radius: 12px; padding: 14px; margin-top: 12px; }
+        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; margin: 8px 0; }
+        .admin-stat { background: #1a231a; border-radius: 8px; padding: 10px; text-align: center; }
+        .admin-stat .value { font-size: 18px; font-weight: 800; color: #66bb6a; }
+        .admin-stat .label { color: #6a8a6a; font-size: 10px; }
+        .badge { padding: 1px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; }
+        .badge-admin { background: rgba(255,215,0,0.12); color: #ffb300; border: 1px solid rgba(255,215,0,0.1); }
+        .badge-user { background: rgba(76,175,80,0.08); color: #4caf50; border: 1px solid rgba(76,175,80,0.05); }
+
+        .ceo-panel { background: linear-gradient(145deg, #1a0a0a, #0d0a0a); border: 2px solid #ee5a24; border-radius: 16px; padding: 18px; margin-top: 12px; display: none; }
+        .ceo-panel.active { display: block; }
+        .ceo-panel h3 { color: #ff6b6b; font-size: 18px; margin-bottom: 12px; }
+        .ceo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+        .ceo-card { background: linear-gradient(145deg, #1a0a0a, #0d0a0a); border: 1px solid #2a1a1a; border-radius: 10px; padding: 14px; text-align: center; transition: all 0.3s ease; }
+        .ceo-card:hover { border-color: #ee5a24; transform: translateY(-3px); }
+        .ceo-card .ceo-icon { font-size: 28px; }
+        .ceo-card .ceo-title { font-size: 13px; font-weight: 600; margin: 4px 0; }
+        .ceo-card .ceo-desc { color: #6a6a6a; font-size: 11px; }
+
+        .level-progress { width: 100%; height: 6px; background: #0a0e0a; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+        .level-progress .fill { height: 100%; background: linear-gradient(90deg, #4caf50, #ffb300); border-radius: 4px; transition: width 0.5s ease; }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); align-items: center; justify-content: center; z-index: 9999; }
+        .modal.show { display: flex; }
+        .modal-content { background: linear-gradient(145deg, #1a231a, #0d180d); border: 1px solid #2a3a2a; border-radius: 16px; padding: 28px; max-width: 380px; width: 90%; animation: modalIn 0.3s ease; }
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .modal-content h2 { text-align: center; margin-bottom: 16px; font-size: 20px; }
+        .modal-content h2 span { color: #4caf50; }
+        .modal-content input { width: 100%; padding: 10px 14px; margin-bottom: 10px; background: #0a0e0a; border: 1px solid #2a3a2a; border-radius: 8px; color: #e8f5e9; outline: none; font-size: 13px; }
+        .modal-content input:focus { border-color: #4caf50; }
+        .modal-close { float: right; background: none; border: none; color: #6a8a6a; font-size: 20px; cursor: pointer; }
+        .modal-close:hover { color: #e8f5e9; transform: rotate(90deg); }
+        .modal-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+        .modal-tab { flex: 1; padding: 6px; background: transparent; border: 2px solid transparent; border-radius: 6px; color: #6a8a6a; font-weight: 600; cursor: pointer; }
+        .modal-tab.active { border-color: #4caf50; color: #66bb6a; background: rgba(76,175,80,0.05); }
+        .modal-error { color: #ef5350; font-size: 13px; text-align: center; margin-top: 6px; }
+        .modal-hint { text-align: center; font-size: 11px; color: #6a8a6a; margin-top: 12px; }
+        .modal-hint span { color: #ffb300; font-weight: 600; }
+
+        .toast { position: fixed; bottom: 20px; right: 20px; padding: 10px 20px; border-radius: 10px; font-weight: 500; z-index: 99999; animation: slideUp 0.3s ease; max-width: 380px; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .toast.success { background: #2e7d32; color: white; }
+        .toast.error { background: #c62828; color: white; }
+        .toast.info { background: #1a231a; color: #e8f5e9; border: 1px solid #2a3a2a; }
+
+        .notification-badge { position: relative; display: inline-block; }
+        .notification-badge .badge-count { position: absolute; top: -6px; right: -6px; background: #ef5350; color: white; border-radius: 50%; padding: 1px 5px; font-size: 9px; font-weight: 700; min-width: 16px; text-align: center; }
+        .notification-dropdown { position: absolute; top: 100%; right: 0; background: #1a231a; border: 1px solid #2a3a2a; border-radius: 10px; padding: 8px; min-width: 240px; max-height: 260px; overflow-y: auto; display: none; z-index: 1000; box-shadow: 0 8px 32px rgba(0,0,0,0.6); }
+        .notification-dropdown.show { display: block; }
+        .notification-item { padding: 6px 8px; border-bottom: 1px solid #2a3a2a; font-size: 12px; cursor: pointer; }
+        .notification-item:last-child { border-bottom: none; }
+        .notification-item:hover { background: rgba(76,175,80,0.05); }
+        .notification-item .notif-time { font-size: 9px; color: #6a8a6a; }
+
+        .upload-area { border: 2px dashed #2a3a2a; border-radius: 10px; padding: 24px; text-align: center; transition: all 0.3s ease; cursor: pointer; }
+        .upload-area:hover { border-color: #4caf50; background: rgba(76,175,80,0.02); }
+        .upload-area.dragover { border-color: #4caf50; background: rgba(76,175,80,0.05); }
+
+        .transaction-item { display: flex; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid #1a231a; font-size: 12px; }
+        .transaction-item .tx-amount.positive { color: #4caf50; }
+        .transaction-item .tx-amount.negative { color: #ef5350; }
+
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin: 10px 0; }
+        .calendar-day { padding: 4px 2px; text-align: center; background: #0a0e0a; border: 1px solid #2a3a2a; border-radius: 4px; font-size: 11px; cursor: pointer; transition: all 0.3s ease; }
+        .calendar-day:hover { border-color: #4caf50; }
+        .calendar-day.today { border-color: #4caf50; background: rgba(76,175,80,0.05); }
+        .calendar-day.has-event { border-color: #ffb300; }
+        .calendar-day.weekend { color: #ef5350; }
+
+        .status-badge { display: inline-block; padding: 1px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; }
+        .status-badge.online { background: rgba(76,175,80,0.15); color: #4caf50; }
+        .status-badge.offline { background: rgba(239,83,80,0.15); color: #ef5350; }
+
+        .gemini-badge { display: inline-block; font-size: 9px; background: linear-gradient(135deg, #4caf50, #66bb6a); color: white; padding: 1px 10px; border-radius: 12px; font-weight: 700; margin-left: 4px; }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); width: 200px; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; padding: 16px; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .topbar { flex-direction: column; align-items: stretch; }
+            .topbar-right { justify-content: center; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .doctors-grid { grid-template-columns: 1fr 1fr; }
+            .subscription-grid { grid-template-columns: 1fr; }
+            .token-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .doctors-grid { grid-template-columns: 1fr; }
+            .health-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .token-grid { grid-template-columns: 1fr 1fr; }
+            .achievement-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Mobil menyu toggle */
+        .menu-toggle { display: none; background: none; border: none; color: #e8f5e9; font-size: 24px; cursor: pointer; }
+        @media (max-width: 768px) { .menu-toggle { display: block; } }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0a0e0a; }
+        ::-webkit-scrollbar-thumb { background: #2a3a2a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4caf50; }
+    </style>
+</head>
+<body>
+
+<!-- ===== CHAP MENYU ===== -->
+<div class="sidebar" id="sidebar">
+    <div class="logo">🧬 BioEmpiria <small>V13 ULTRA</small></div>
+
+    <div id="authSection">
+        <div class="nav-item" onclick="openModal()"><i class="fas fa-user"></i> Kirish</div>
+        <div class="nav-item" onclick="openCEOModal()"><i class="fas fa-crown"></i> CEO</div>
+    </div>
+
+    <div id="userSection" class="hidden">
+        <div class="user-section">
+            <div class="user-avatar" id="userAvatar">👤</div>
+            <div class="user-name" id="userName">Guest</div>
+            <div class="user-balance" id="userBalance">💰 0 USD</div>
+            <div style="font-size:10px;color:#6a8a6a;margin-top:2px;">
+                <span>🏅 Lv.<span id="userLevel">1</span></span>
+                <span style="margin-left:6px;">⭐ <span id="userXP">0</span> XP</span>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="logout()" style="margin-top:6px;width:100%;justify-content:center;"><i class="fas fa-sign-out-alt"></i> Chiqish</button>
+        </div>
+    </div>
+
+    <div style="border-top:1px solid #2a3a2a;padding-top:10px;margin-top:6px;">
+        <div class="nav-item active" onclick="showSection('consultation')"><i class="fas fa-stethoscope"></i> Konsultatsiya</div>
+        <div class="nav-item" onclick="showSection('doctors')"><i class="fas fa-user-md"></i> Shifokorlar</div>
+        <div class="nav-item" onclick="showSection('health')"><i class="fas fa-heartbeat"></i> Tracker</div>
+        <div class="nav-item" onclick="showSection('shop')"><i class="fas fa-store"></i> Do'kon</div>
+        <div class="nav-item" onclick="showSection('subscriptions')"><i class="fas fa-crown"></i> Obunalar</div>
+        <div class="nav-item" onclick="showSection('packages')"><i class="fas fa-box"></i> Paketlar</div>
+        <div class="nav-item" onclick="showSection('tokens')"><i class="fas fa-coins"></i> Tokenlar</div>
+        <div class="nav-item" onclick="showSection('tournaments')"><i class="fas fa-trophy"></i> Turnirlar</div>
+        <div class="nav-item" onclick="showSection('achievements')"><i class="fas fa-medal"></i> Yutuqlar</div>
+        <div class="nav-item" onclick="showSection('calendar')"><i class="fas fa-calendar"></i> Kalendar</div>
+        <div class="nav-item" onclick="showSection('files')"><i class="fas fa-folder"></i> Fayllar</div>
+        <div class="nav-item" onclick="showSection('transactions')"><i class="fas fa-credit-card"></i> To'lovlar</div>
+        <div class="nav-item" onclick="showSection('community')"><i class="fas fa-users"></i> Community</div>
+        <div class="nav-item" onclick="showSection('ranking')"><i class="fas fa-list-ol"></i> Reyting</div>
+        <div class="nav-item" onclick="showSection('admin')"><i class="fas fa-shield-alt"></i> Admin</div>
+    </div>
+</div>
+
+<!-- ===== ASOSIY KONTENT ===== -->
+<div class="main-content">
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="page-title">🧬 <span>BioEmpiria</span> V13 ULTRA</div>
+        </div>
+        <div class="topbar-right">
+            <span id="aiStatus" class="status-badge online">🟢 Online</span>
+
+            <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="uz">🇺🇿 O'zbek</option>
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="it">🇮🇹 Italiano</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="tr">🇹🇷 Türkçe</option>
+                <option value="zh">🇨🇳 中文</option>
+            </select>
+
+            <select class="currency-select" id="currencySelect" onchange="changeCurrency(this.value)">
+                <option value="USD">💵 USD</option>
+                <option value="EUR">💶 EUR</option>
+                <option value="BTC">₿ BTC</option>
+                <option value="ETH">⟠ ETH</option>
+                <option value="USDT">₮ USDT</option>
+            </select>
+
+            <div class="notification-badge">
+                <button class="btn btn-outline btn-sm" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge-count" id="notifCount">0</span>
+                </button>
+                <div class="notification-dropdown" id="notifDropdown">
+                    <div style="font-weight:600;font-size:12px;padding:4px 0;border-bottom:1px solid #2a3a2a;margin-bottom:4px;">📬 Xabarlar</div>
+                    <div id="notifList"><div style="color:#6a8a6a;font-size:11px;text-align:center;padding:8px;">Hozircha xabarlar yo'q</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+        <div class="stat-card"><span class="stat-icon">👥</span><div class="stat-value" id="statUsers">0</div><div class="stat-label">Foydalanuvchilar</div></div>
+        <div class="stat-card"><span class="stat-icon">🪙</span><div class="stat-value" id="statTokens">0</div><div class="stat-label">Tokenlar</div></div>
+        <div class="stat-card"><span class="stat-icon">📝</span><div class="stat-value" id="statPosts">0</div><div class="stat-label">Postlar</div></div>
+        <div class="stat-card"><span class="stat-icon">💰</span><div class="stat-value" id="statBalance">0</div><div class="stat-label">Balans</div></div>
+        <div class="stat-card"><span class="stat-icon">🏅</span><div class="stat-value" id="statAchievements">0</div><div class="stat-label">Yutuqlar</div></div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts-grid">
+        <div class="chart-card"><h4>📈 Portfolio</h4><div class="chart-container"><canvas id="portfolioChart"></canvas></div></div>
+        <div class="chart-card"><h4>🌐 Network Health</h4><div class="chart-container"><canvas id="networkChart"></canvas></div></div>
+    </div>
+
+    <!-- DARAJA -->
+    <div style="margin:12px 0;background:#0a0e0a;border:1px solid #2a3a2a;border-radius:10px;padding:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:12px;">🏅 Daraja <span id="levelDisplay">1</span></span>
+            <span style="font-size:12px;color:#ffb300;">⭐ <span id="xpDisplay">0</span> XP / <span id="xpNext">100</span></span>
+        </div>
+        <div class="level-progress"><div class="fill" id="xpProgress" style="width:0%;"></div></div>
+    </div>
+
+    <!-- ===== BO'LIMLAR ===== -->
+
+    <!-- CONSULTATION -->
+    <div id="section-consultation" class="section-content active">
+        <h3><i class="fas fa-stethoscope"></i> AI Konsultatsiya</h3>
+        <p class="sub">Simptomlarni tanlang yoki yozing, AI shifokor maslahat beradi</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;margin:10px 0;">
+            <button class="btn btn-outline btn-sm" onclick="quickSymptom('Bosh og\'rigi')"><i class="fas fa-head-side-virus"></i> Bosh</button>
+            <button class="btn btn-outline btn-sm" onclick="quickSymptom('Tish og\'rigi')"><i class="fas fa-tooth"></i> Tish</button>
+            <button class="btn btn-outline btn-sm" onclick="quickSymptom('Qorin og\'rigi')"><i class="fas fa-stomach"></i> Qorin</button>
+            <button class="btn btn-outline btn-sm" onclick="quickSymptom('Yurak og\'rigi')"><i class="fas fa-heart"></i> Yurak</button>
+            <button class="btn btn-outline btn-sm" onclick="quickSymptom('Allergiya')"><i class="fas fa-allergies"></i> Allergiya</button>
+            <button class="btn btn-outline btn-sm" onclick="quickSymptom('Umumiy maslahat')"><i class="fas fa-notes-medical"></i> Umumiy</button>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <h3 style="font-size:14px;">🧬 Dr. Limerence <span class="gemini-badge">🤖 Gemini AI</span></h3>
+                <span class="online">Online</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-msg ai">
+                    <div class="sender">🧬 Dr. Limerence <span class="gemini-badge">🤖 Gemini AI</span></div>
+                    Salom! Men BioEmpiriaV13 AI shifokoriman. Simptomlaringizni yozing. 🧬
+                    <span class="time">Hozir</span>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Simptomlaringizni yozing..." onkeypress="if(event.key==='Enter') sendChat()">
+                <button class="btn btn-primary" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div style="font-size:11px;color:#6a8a6a;text-align:right;"><span id="aiStatusText" style="color:#4caf50;">🤖 AI Online</span></div>
+    </div>
+
+    <!-- DOCTORS -->
+    <div id="section-doctors" class="section-content">
+        <h3><i class="fas fa-user-md"></i> Shifokorlar</h3>
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <input type="text" id="doctorSearch" placeholder="Qidirish..." style="flex:1;padding:6px 10px;background:#0a0e0a;border:1px solid #2a3a2a;border-radius:8px;color:#e8f5e9;outline:none;font-size:12px;">
+            <button class="btn btn-primary btn-sm" onclick="searchDoctors()"><i class="fas fa-search"></i> Qidirish</button>
+        </div>
+        <div class="doctors-grid" id="doctorsGrid"></div>
+    </div>
+
+    <!-- HEALTH -->
+    <div id="section-health" class="section-content">
+        <h3><i class="fas fa-heartbeat"></i> Salomatlik Tracker</h3>
+        <div class="health-grid">
+            <div class="health-card"><span class="h-icon">🩸</span><div class="h-value" id="lastBP">--/--</div><div class="h-label">Qon bosimi</div></div>
+            <div class="health-card"><span class="h-icon">❤️</span><div class="h-value" id="lastHeart">--</div><div class="h-label">Yurak urishi</div></div>
+            <div class="health-card"><span class="h-icon">⚖️</span><div class="h-value" id="lastWeight">--</div><div class="h-label">Vazn (kg)</div></div>
+            <div class="health-card"><span class="h-icon">👣</span><div class="h-value" id="lastSteps">--</div><div class="h-label">Qadamlar</div></div>
+        </div>
+        <div class="health-input-group">
+            <input type="text" id="bloodPressure" placeholder="Qon bosimi (120/80)">
+            <input type="number" id="heartRate" placeholder="Yurak urishi">
+            <input type="number" id="weight" placeholder="Vazn (kg)">
+            <input type="number" id="steps" placeholder="Qadamlar">
+            <button class="btn btn-primary btn-sm" onclick="saveHealthData()"><i class="fas fa-save"></i> Saqlash</button>
+        </div>
+        <div id="healthHistory" style="max-height:160px;overflow-y:auto;margin-top:6px;"></div>
+    </div>
+
+    <!-- SHOP -->
+    <div id="section-shop" class="section-content">
+        <h3><i class="fas fa-store"></i> Dori-Darmon Do'koni</h3>
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <input type="text" id="shopSearch" placeholder="Dori qidirish..." style="flex:1;padding:6px 10px;background:#0a0e0a;border:1px solid #2a3a2a;border-radius:8px;color:#e8f5e9;outline:none;font-size:12px;">
+            <button class="btn btn-primary btn-sm" onclick="searchShop()"><i class="fas fa-search"></i> Qidirish</button>
+            <button class="btn btn-gold btn-sm" onclick="shopAI()"><i class="fas fa-robot"></i> AI</button>
+        </div>
+        <div class="doctors-grid" id="shopGrid"></div>
+        <div id="shopAIResult" style="margin-top:10px;padding:10px;background:#0a0e0a;border:1px solid #2a3a2a;border-radius:8px;display:none;"></div>
+    </div>
+
+    <!-- SUBSCRIPTIONS -->
+    <div id="section-subscriptions" class="section-content">
+        <h3><i class="fas fa-crown"></i> Obunalar</h3>
+        <div class="subscription-grid" id="subscriptionGrid"></div>
+    </div>
+
+    <!-- PACKAGES -->
+    <div id="section-packages" class="section-content">
+        <h3><i class="fas fa-box"></i> Paketlar</h3>
+        <div class="packages-grid" id="packagesGrid"></div>
+    </div>
+
+    <!-- TOKENS -->
+    <div id="section-tokens" class="section-content">
+        <h3><i class="fas fa-coins"></i> Tokenlar</h3>
+        <div class="token-grid" id="tokenGrid"></div>
+    </div>
+
+    <!-- TOURNAMENTS -->
+    <div id="section-tournaments" class="section-content">
+        <h3><i class="fas fa-trophy"></i> Turnirlar</h3>
+        <div class="tournament-grid" id="tournamentGrid"></div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div id="section-achievements" class="section-content">
+        <h3><i class="fas fa-medal"></i> Yutuqlar</h3>
+        <div class="achievement-grid" id="achievementGrid"></div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div id="section-calendar" class="section-content">
+        <h3><i class="fas fa-calendar"></i> Kalendar</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <button class="btn btn-outline btn-sm" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+            <span style="font-weight:600;font-size:14px;" id="monthYear"></span>
+            <button class="btn btn-outline btn-sm" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <div id="calendarEvents" style="margin-top:8px;max-height:120px;overflow-y:auto;"></div>
+    </div>
+
+    <!-- FILES -->
+    <div id="section-files" class="section-content">
+        <h3><i class="fas fa-folder"></i> Fayllar</h3>
+        <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+            <i class="fas fa-cloud-upload-alt" style="font-size:32px;color:#4caf50;"></i>
+            <p style="margin-top:4px;">Faylni yuklash uchun bosing yoki tashlang</p>
+            <p style="font-size:10px;color:#6a8a6a;">Rasm, PDF, DOC formatlari</p>
+            <input type="file" id="fileInput" style="display:none;" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx" onchange="handleFileUpload(event)">
+        </div>
+        <div id="fileList" style="max-height:160px;overflow-y:auto;margin-top:8px;"></div>
+    </div>
+
+    <!-- TRANSACTIONS -->
+    <div id="section-transactions" class="section-content">
+        <h3><i class="fas fa-credit-card"></i> To'lovlar</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <input type="number" id="topupAmount" placeholder="Summa" style="flex:1;padding:6px 10px;background:#0a0e0a;border:1px solid #2a3a2a;border-radius:8px;color:#e8f5e9;outline:none;font-size:12px;">
+            <button class="btn btn-gold btn-sm" onclick="topupBalance()"><i class="fas fa-plus"></i> To'ldirish</button>
+        </div>
+        <div id="transactionList" style="max-height:200px;overflow-y:auto;"></div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div id="section-community" class="section-content">
+        <h3><i class="fas fa-users"></i> Community</h3>
+        <div class="community-grid" id="communityFeed"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+            <input type="text" id="postInput" placeholder="Yangi post..." style="flex:1;padding:6px 10px;background:#0a0e0a;border:1px solid #2a3a2a;border-radius:8px;color:#e8f5e9;outline:none;font-size:12px;">
+            <button class="btn btn-primary btn-sm" onclick="createPost()"><i class="fas fa-pen"></i> Post</button>
+        </div>
+    </div>
+
+    <!-- RANKING -->
+    <div id="section-ranking" class="section-content">
+        <h3><i class="fas fa-list-ol"></i> Reyting</h3>
+        <div class="ranking-grid" id="rankingGrid"></div>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="section-admin" class="section-content">
+        <h3><i class="fas fa-shield-alt"></i> Admin Panel</h3>
+        <div class="admin-panel">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <input type="text" id="adminUser" placeholder="Admin" value="CEO" style="flex:1;padding:6px 10px;background:#0a0e0a;border:1px solid #2a3a2a;border-radius:8px;color:#e8f5e9;outline:none;font-size:12px;">
+                <input type="password" id="adminPass" placeholder="Parol" value="12345678" style="flex:1;padding:6px 10px;background:#0a0e0a;border:1px solid #2a3a2a;border-radius:8px;color:#e8f5e9;outline:none;font-size:12px;">
+                <button class="btn btn-primary btn-sm" onclick="adminLogin()"><i class="fas fa-lock"></i> Kirish</button>
+            </div>
+            <div id="adminContent" style="display:none;">
+                <div class="admin-stats">
+                    <div class="admin-stat"><span class="value" id="adminUsers">0</span><div class="label">Foydalanuvchilar</div></div>
+                    <div class="admin-stat"><span class="value" id="adminTokens">0</span><div class="label">Tokenlar</div></div>
+                    <div class="admin-stat"><span class="value" id="adminBalance">0</span><div class="label">Balans</div></div>
+                </div>
+                <div id="adminTable" style="max-height:160px;overflow-y:auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CEO PANEL -->
+    <div class="ceo-panel" id="ceoPanel">
+        <h3><i class="fas fa-crown"></i> CEO Panel</h3>
+        <p style="color:#6a6a6a;font-size:12px;margin-bottom:10px;">👑 Eksklyuziv CEO imkoniyatlari</p>
+        <div class="ceo-grid">
+            <div class="ceo-card"><div class="ceo-icon">🤖</div><div class="ceo-title">AI Generator</div><div class="ceo-desc">Cheksiz AI goyalar</div><button class="btn btn-ceo btn-sm" onclick="generateAIIdeas()">Yaratish</button></div>
+            <div class="ceo-card"><div class="ceo-icon">👥</div><div class="ceo-title">User Manager</div><div class="ceo-desc">Foydalanuvchilar</div><button class="btn btn-ceo btn-sm" onclick="loadCEOUsers()">Boshqarish</button></div>
+            <div class="ceo-card"><div class="ceo-icon">💰</div><div class="ceo-title">Balance Control</div><div class="ceo-desc">Balans va tokenlar</div><button class="btn btn-ceo btn-sm" onclick="showCEOBalance()">Ko'rish</button></div>
+            <div class="ceo-card"><div class="ceo-icon">📊</div><div class="ceo-title">Analytics</div><div class="ceo-desc">Statistika</div><button class="btn btn-ceo btn-sm" onclick="showCEOAanalytics()">Ko'rish</button></div>
+            <div class="ceo-card"><div class="ceo-icon">🎯</div><div class="ceo-title">AI Strategy</div><div class="ceo-desc">Strategiyalar</div><button class="btn btn-ceo btn-sm" onclick="generateAIStrategy()">Yaratish</button></div>
+            <div class="ceo-card"><div class="ceo-icon">🛡️</div><div class="ceo-title">System Control</div><div class="ceo-desc">Tizim boshqaruvi</div><button class="btn btn-ceo btn-sm" onclick="showSystemControl()">Boshqarish</button></div>
+        </div>
+        <div id="ceoResult" style="margin-top:12px;padding:12px;background:#0a0e0a;border:1px solid #2a1a1a;border-radius:8px;display:none;"></div>
+    </div>
+
+</div>
+
+<!-- MODALLAR -->
+<div class="modal" id="authModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <h2>🔐 <span>Tizimga</span> Ulanishing</h2>
+        <div class="modal-tabs">
+            <button class="modal-tab active" onclick="switchTab('login')">Kirish</button>
+            <button class="modal-tab" onclick="switchTab('register')">Ro'yxat</button>
+        </div>
+        <div id="loginForm">
+            <input type="text" id="loginUsername" placeholder="Username">
+            <input type="password" id="loginPassword" placeholder="Parol">
+        </div>
+        <div id="registerForm" style="display:none;">
+            <input type="text" id="regUsername" placeholder="Username">
+            <input type="password" id="regPassword" placeholder="Parol">
+            <input type="email" id="regEmail" placeholder="Email">
+        </div>
+        <button class="btn btn-primary" onclick="executeAuth()" style="width:100%;justify-content:center;">🚀 Tizimni Faollashtirish</button>
+        <div class="modal-error" id="authError"></div>
+        <div class="modal-hint">Admin: <span>CEO</span> / Parol: <span>12345678</span></div>
+    </div>
+</div>
+
+<div class="modal" id="ceoModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeCEOModal()">✕</button>
+        <h2>👑 <span>CEO</span> Kirish</h2>
+        <input type="text" id="ceoUsername" placeholder="CEO Username" value="CEO">
+        <input type="password" id="ceoPassword" placeholder="CEO Parol">
+        <button class="btn btn-ceo" onclick="executeCEOLogin()" style="width:100%;justify-content:center;">🔐 CEO Kirish</button>
+        <div class="modal-error" id="ceoError"></div>
+        <div class="modal-hint">Faqat CEO uchun maxsus kirish</div>
+    </div>
+</div>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+// ============================================
+// STATE
+// ============================================
+let currentUser = null;
+let authMode = 'login';
+const API = 'http://localhost:5000';
+let isCEO = false;
+let currentLanguage = 'uz';
+let currentCurrency = 'USD';
+let currentMonth = new Date().getMonth();
+let currentYear = new Date().getFullYear();
+let notifications = [];
+let achievements = [];
+
+// ============================================
+// TILLAR VA VALYUTALAR
+// ============================================
+const LANGUAGES = {
+    'uz': 'O\'zbekcha',
+    'ru': 'Русский',
+    'en': 'English',
+    'fr': 'Français',
+    'it': 'Italiano',
+    'de': 'Deutsch',
+    'es': 'Español',
+    'ar': 'العربية',
+    'tr': 'Türkçe',
+    'zh': '中文'
+};
+
+const CURRENCIES = {
+    'USD': { symbol: '$', rate: 1.0 },
+    'EUR': { symbol: '€', rate: 0.92 },
+    'BTC': { symbol: '₿', rate: 0.000015 },
+    'ETH': { symbol: '⟠', rate: 0.00025 },
+    'USDT': { symbol: '₮', rate: 1.0 }
+};
+
+function changeLanguage(lang) {
+    currentLanguage = lang;
+    document.getElementById('langSelect').value = lang;
+    showToast(`🌐 Til o\'zgartirildi: ${LANGUAGES[lang] || lang}`, 'info');
+    // AI ga til haqida xabar berish
+}
+
+function changeCurrency(curr) {
+    currentCurrency = curr;
+    document.getElementById('currencySelect').value = curr;
+    showToast(`💱 Valyuta o\'zgartirildi: ${curr}`, 'info');
+    updateUI();
+}
+
+function formatPrice(amount, currency) {
+    const c = CURRENCIES[currency || currentCurrency] || CURRENCIES['USD'];
+    return `${c.symbol}${(amount * c.rate).toFixed(2)}`;
+}
+
+// ============================================
+// BILDIRISHNOMALAR
+// ============================================
+function toggleNotifications() {
+    document.getElementById('notifDropdown').classList.toggle('show');
+}
+
+function addNotification(message, type = 'info') {
+    const notif = { id: Date.now(), message, type, time: new Date().toISOString(), read: false };
+    notifications.unshift(notif);
+    localStorage.setItem('bio_notifications', JSON.stringify(notifications));
+    updateNotifications();
+}
+
+function updateNotifications() {
+    const list = document.getElementById('notifList');
+    const count = document.getElementById('notifCount');
+    const unread = notifications.filter(n => !n.read).length;
+    count.textContent = unread;
+    if (notifications.length === 0) {
+        list.innerHTML = '<div style="color:#6a8a6a;font-size:11px;text-align:center;padding:8px;">Hozircha xabarlar yo\'q</div>';
+        return;
+    }
+    list.innerHTML = notifications.slice(0, 10).map(n => `
+        <div class="notification-item" onclick="markNotifRead(${n.id})">
+            <div>${n.message}</div>
+            <div class="notif-time">${new Date(n.time).toLocaleString()}</div>
+        </div>
+    `).join('');
+}
+
+function markNotifRead(id) {
+    const n = notifications.find(x => x.id === id);
+    if (n) n.read = true;
+    localStorage.setItem('bio_notifications', JSON.stringify(notifications));
+    updateNotifications();
+}
+
+// ============================================
+// TOAST
+// ============================================
+function showToast(msg, type = 'info') {
+    const old = document.querySelector('.toast');
+    if (old) old.remove();
+    const t = document.createElement('div');
+    t.className = 'toast ' + type;
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3500);
+}
+
+// ============================================
+// AUTH
+// ============================================
+function openModal() { document.getElementById('authModal').classList.add('show'); }
+function closeModal() { document.getElementById('authModal').classList.remove('show'); document.getElementById('authError').textContent = ''; }
+function openCEOModal() { document.getElementById('ceoModal').classList.add('show'); }
+function closeCEOModal() { document.getElementById('ceoModal').classList.remove('show'); document.getElementById('ceoError').textContent = ''; }
+
+function switchTab(mode) {
+    authMode = mode;
+    document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+    if (mode === 'login') {
+        document.querySelectorAll('.modal-tab')[0].classList.add('active');
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+    } else {
+        document.querySelectorAll('.modal-tab')[1].classList.add('active');
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'block';
+    }
+    document.getElementById('authError').textContent = '';
+}
+
+function executeAuth() {
+    const err = document.getElementById('authError');
+    err.textContent = '';
+    if (authMode === 'login') {
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        if (!username || !password) { err.textContent = '❌ Username va parol kiriting!'; return; }
+        if (username === 'CEO' && password === '12345678') {
+            const user = { username: 'CEO', balance: 99999, tokens: 99999, isAdmin: true, level: 1, xp: 0 };
+            localStorage.setItem('bio_user', JSON.stringify(user));
+            currentUser = user;
+            updateUI(); closeModal(); showToast('✅ Admin sifatida kirdingiz!', 'success');
+            loadStats(); updateLevelUI(); checkAchievements(currentUser);
+            return;
+        }
+        const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+        const found = users.find(u => u.username === username && u.password === password);
+        if (found) {
+            found.level = found.level || 1; found.xp = found.xp || 0;
+            localStorage.setItem('bio_user', JSON.stringify(found));
+            currentUser = found;
+            updateUI(); closeModal(); showToast('✅ Tizimga kirdingiz!', 'success');
+            loadStats(); updateLevelUI(); checkAchievements(currentUser);
+        } else {
+            err.textContent = '❌ Username yoki parol noto\'g\'ri!';
+        }
+    } else {
+        const username = document.getElementById('regUsername').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const email = document.getElementById('regEmail').value.trim();
+        if (!username || !password) { err.textContent = '❌ Username va parol kiriting!'; return; }
+        if (!email) { err.textContent = '❌ Email kiriting!'; return; }
+        const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+        if (users.find(u => u.username === username)) { err.textContent = '❌ Bu username mavjud!'; return; }
+        const newUser = { username, password, email, balance: 100, tokens: 100, isAdmin: false, level: 1, xp: 0 };
+        users.push(newUser);
+        localStorage.setItem('bio_users', JSON.stringify(users));
+        localStorage.setItem('bio_user', JSON.stringify(newUser));
+        currentUser = newUser;
+        updateUI(); closeModal(); showToast('✅ Ro\'yxatdan o\'tdingiz!', 'success');
+        loadStats(); updateLevelUI(); checkAchievements(currentUser);
+        addNotification('🎉 Tizimga ro\'yxatdan o\'tdingiz!', 'success');
+    }
+}
+
+function executeCEOLogin() {
+    const username = document.getElementById('ceoUsername').value.trim();
+    const password = document.getElementById('ceoPassword').value;
+    const err = document.getElementById('ceoError');
+    if (username === 'CEO' && password === '11223344') {
+        isCEO = true;
+        document.getElementById('ceoPanel').classList.add('active');
+        closeCEOModal();
+        showToast('👑 CEO sifatida kirdingiz!', 'success');
+        document.getElementById('ceoResult').style.display = 'none';
+        checkAchievements(currentUser);
+        addNotification('👑 CEO paneliga kirdingiz!', 'success');
+    } else {
+        err.textContent = '❌ Noto\'g\'ri CEO ma\'lumotlari!';
+    }
+}
+
+function logout() {
+    currentUser = null; isCEO = false;
+    localStorage.removeItem('bio_user');
+    document.getElementById('ceoPanel').classList.remove('active');
+    updateUI();
+    showToast('👋 Chiqdingiz.', 'info');
+}
+
+function saveUser() {
+    if (!currentUser) return;
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    const idx = users.findIndex(u => u.username === currentUser.username);
+    if (idx !== -1) { users[idx] = currentUser; localStorage.setItem('bio_users', JSON.stringify(users)); }
+    localStorage.setItem('bio_user', JSON.stringify(currentUser));
+}
+
+function updateUI() {
+    const auth = document.getElementById('authSection');
+    const user = document.getElementById('userSection');
+    if (currentUser) {
+        auth.classList.add('hidden');
+        user.classList.remove('hidden');
+        document.getElementById('userAvatar').textContent = currentUser.username.charAt(0).toUpperCase();
+        document.getElementById('userName').textContent = currentUser.username;
+        document.getElementById('userBalance').textContent = `${CURRENCIES[currentCurrency].symbol} ${((currentUser.balance || 0) * CURRENCIES[currentCurrency].rate).toFixed(2)}`;
+    } else {
+        auth.classList.remove('hidden');
+        user.classList.add('hidden');
+        document.getElementById('userAvatar').textContent = '👤';
+        document.getElementById('userName').textContent = 'Guest';
+        document.getElementById('userBalance').textContent = `${CURRENCIES[currentCurrency].symbol} 0`;
+    }
+    updateLevelUI();
+}
+
+function loadStats() {
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    const posts = JSON.parse(localStorage.getItem('bio_posts') || '[]');
+    document.getElementById('statUsers').textContent = users.length || 0;
+    document.getElementById('statTokens').textContent = users.reduce((s, u) => s + (u.tokens || 0), 0);
+    document.getElementById('statPosts').textContent = posts.length || 0;
+    document.getElementById('statBalance').textContent = users.reduce((s, u) => s + (u.balance || 0), 0);
+    document.getElementById('statAchievements').textContent = achievements.filter(a => a.unlocked).length || 0;
+}
+
+// ============================================
+// DARAJALAR
+// ============================================
+function addXP(amount) {
+    if (!currentUser) return;
+    currentUser.xp = (currentUser.xp || 0) + amount;
+    const xpNeeded = getXpNeeded(currentUser.level || 1);
+    while (currentUser.xp >= xpNeeded) {
+        currentUser.xp -= xpNeeded;
+        currentUser.level = (currentUser.level || 1) + 1;
+        addNotification(`🎉 Daraja ${currentUser.level} ga yetdingiz!`, 'success');
+    }
+    saveUser();
+    updateLevelUI();
+}
+
+function getXpNeeded(level) { return 100 + (level - 1) * 50; }
+
+function updateLevelUI() {
+    if (!currentUser) return;
+    const level = currentUser.level || 1;
+    const xp = currentUser.xp || 0;
+    const xpNeeded = getXpNeeded(level);
+    document.getElementById('levelDisplay').textContent = level;
+    document.getElementById('xpDisplay').textContent = xp;
+    document.getElementById('xpNext').textContent = xpNeeded;
+    document.getElementById('userLevel').textContent = level;
+    document.getElementById('userXP').textContent = xp;
+    document.getElementById('xpProgress').style.width = (xp / xpNeeded * 100) + '%';
+}
+
+// ============================================
+// YUTUQLAR
+// ============================================
+function loadAchievements() {
+    const data = [
+        { id: 1, name: "Birinchi qadam", desc: "Tizimga kirish", icon: "👣", unlocked: false },
+        { id: 2, name: "AI chat", desc: "AI bilan 10 ta suhbat", icon: "💬", unlocked: false },
+        { id: 3, name: "Shifokor", desc: "Shifokorga yozilish", icon: "👨‍⚕️", unlocked: false },
+        { id: 4, name: "Sog'lik", desc: "5 ta sog'lik yozuvi", icon: "❤️", unlocked: false },
+        { id: 5, name: "Xaridor", desc: "Dori sotib olish", icon: "🛒", unlocked: false },
+        { id: 6, name: "Obunachi", desc: "Obuna bo'lish", icon: "👑", unlocked: false },
+        { id: 7, name: "Post yozuvchi", desc: "3 ta post yozish", icon: "📝", unlocked: false },
+        { id: 8, name: "Turnir", desc: "Turnirda qatnashish", icon: "🏆", unlocked: false },
+        { id: 9, name: "Token", desc: "100 token yig'ish", icon: "🪙", unlocked: false },
+        { id: 10, name: "CEO", desc: "CEO paneliga kirish", icon: "👑", unlocked: false }
+    ];
+    const saved = JSON.parse(localStorage.getItem('bio_achievements') || '[]');
+    achievements = data.map(a => {
+        const found = saved.find(s => s.id === a.id);
+        return found ? { ...a, ...found } : a;
+    });
+    renderAchievements();
+}
+
+function renderAchievements() {
+    const container = document.getElementById('achievementGrid');
+    if (!container) return;
+    container.innerHTML = achievements.map(a => `
+        <div class="achievement-card ${a.unlocked ? 'unlocked' : 'locked'}">
+            <div class="ach-icon">${a.icon}</div>
+            <div class="ach-name">${a.name}</div>
+            <div class="ach-desc">${a.desc}</div>
+            <div style="font-size:9px;margin-top:2px;color:${a.unlocked ? '#4caf50' : '#6a8a6a'}">
+                ${a.unlocked ? '✅ Yechilgan' : '🔒 Yechilmagan'}
+            </div>
+        </div>
+    `).join('');
+}
+
+function unlockAchievement(id) {
+    const ach = achievements.find(a => a.id === id);
+    if (ach && !ach.unlocked) {
+        ach.unlocked = true;
+        localStorage.setItem('bio_achievements', JSON.stringify(achievements));
+        renderAchievements();
+        addNotification(`🏅 "${ach.name}" yutug'ini yechdingiz!`, 'success');
+        loadStats();
+        addXP(50);
+    }
+}
+
+function checkAchievements(user) {
+    if (!user) return;
+    const posts = JSON.parse(localStorage.getItem('bio_posts') || '[]');
+    const healthData = JSON.parse(localStorage.getItem('health_data') || '[]');
+    const userPosts = posts.filter(p => p.username === user.username);
+    const userHealth = healthData.filter(h => h.username === user.username);
+    if (user) unlockAchievement(1);
+    if (user && user.chatCount >= 10) unlockAchievement(2);
+    if (user && user.doctorBooked) unlockAchievement(3);
+    if (userHealth.length >= 5) unlockAchievement(4);
+    if (user && user.shopCount >= 1) unlockAchievement(5);
+    if (user && user.subscription) unlockAchievement(6);
+    if (userPosts.length >= 3) unlockAchievement(7);
+    if (user && user.tournamentJoined) unlockAchievement(8);
+    if (user && (user.tokens || 0) >= 100) unlockAchievement(9);
+    if (isCEO) unlockAchievement(10);
+}
+
+// ============================================
+// KALENDAR
+// ============================================
+function renderCalendar() {
+    const grid = document.getElementById('calendarGrid');
+    const monthYear = document.getElementById('monthYear');
+    if (!grid || !monthYear) return;
+    const monthNames = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
+    monthYear.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const today = new Date();
+    let html = '';
+    const dayNames = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
+    html += dayNames.map(d => `<div style="text-align:center;font-size:10px;color:#6a8a6a;padding:2px;">${d}</div>`).join('');
+    for (let i = 0; i < firstDay; i++) html += `<div class="calendar-day" style="color:#1a231a;"></div>`;
+    for (let d = 1; d <= daysInMonth; d++) {
+        const isToday = (d === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear());
+        const isWeekend = (firstDay + d - 1) % 7 >= 5;
+        const hasEvent = checkEvent(currentYear, currentMonth, d);
+        html += `<div class="calendar-day ${isToday ? 'today' : ''} ${isWeekend ? 'weekend' : ''} ${hasEvent ? 'has-event' : ''}" onclick="showDayEvents(${d})">${d}</div>`;
+    }
+    grid.innerHTML = html;
+}
+
+function checkEvent(year, month, day) {
+    const events = JSON.parse(localStorage.getItem('calendar_events') || '[]');
+    return events.some(e => {
+        const d = new Date(e.date);
+        return d.getFullYear() === year && d.getMonth() === month && d.getDate() === day;
+    });
+}
+
+function showDayEvents(day) {
+    const container = document.getElementById('calendarEvents');
+    if (!container) return;
+    const events = JSON.parse(localStorage.getItem('calendar_events') || '[]');
+    const dayEvents = events.filter(e => {
+        const d = new Date(e.date);
+        return d.getDate() === day && d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+    });
+    if (dayEvents.length === 0) {
+        container.innerHTML = `<div style="padding:6px;color:#6a8a6a;text-align:center;font-size:12px;">📭 ${day} kuni voqealar yo'q</div>`;
+        return;
+    }
+    container.innerHTML = dayEvents.map(e => `
+        <div style="padding:6px;background:#0a0e0a;border:1px solid #2a3a2a;border-radius:6px;margin-bottom:4px;display:flex;justify-content:space-between;font-size:12px;">
+            <span>${e.icon || '📌'} ${e.title}</span>
+            <span style="font-size:10px;color:#6a8a6a;">${e.time || ''}</span>
+        </div>
+    `).join('');
+}
+
+function changeMonth(delta) {
+    currentMonth += delta;
+    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+    if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+    renderCalendar();
+}
+
+// ============================================
+// FAYLLAR
+// ============================================
+function handleFileUpload(event) {
+    const files = event.target.files;
+    const fileList = document.getElementById('fileList');
+    if (!fileList) return;
+    for (let f of files) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const fileData = {
+                id: Date.now(),
+                name: f.name,
+                size: (f.size / 1024).toFixed(1) + ' KB',
+                type: f.type,
+                data: e.target.result,
+                uploadedAt: new Date().toISOString(),
+                username: currentUser?.username || 'guest'
+            };
+            const saved = JSON.parse(localStorage.getItem('bio_files') || '[]');
+            saved.push(fileData);
+            localStorage.setItem('bio_files', JSON.stringify(saved));
+            renderFiles();
+            addNotification(`📂 "${f.name}" fayli yuklandi`, 'success');
+        };
+        reader.readAsDataURL(f);
+    }
+}
+
+function renderFiles() {
+    const container = document.getElementById('fileList');
+    if (!container) return;
+    const saved = JSON.parse(localStorage.getItem('bio_files') || '[]');
+    const userFiles = saved.filter(f => f.username === currentUser?.username || f.username === 'guest');
+    if (userFiles.length === 0) {
+        container.innerHTML = '<div style="color:#6a8a6a;text-align:center;padding:8px;font-size:12px;">📭 Hozircha fayllar yo\'q</div>';
+        return;
+    }
+    container.innerHTML = userFiles.map(f => `
+        <div style="display:flex;justify-content:space-between;padding:6px 10px;background:#0a0e0a;border:1px solid #2a3a2a;border-radius:6px;margin-bottom:4px;align-items:center;font-size:12px;">
+            <div>
+                <span>${f.type.includes('image') ? '🖼️' : '📄'}</span>
+                <span style="font-weight:600;">${f.name}</span>
+                <span style="font-size:10px;color:#6a8a6a;margin-left:6px;">${f.size}</span>
+            </div>
+            <div>
+                <button class="btn btn-outline btn-sm" onclick="downloadFile(${f.id})"><i class="fas fa-download"></i></button>
+                <button class="btn btn-danger btn-sm" onclick="deleteFile(${f.id})"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function downloadFile(id) {
+    const files = JSON.parse(localStorage.getItem('bio_files') || '[]');
+    const file = files.find(f => f.id === id);
+    if (file) { const a = document.createElement('a'); a.href = file.data; a.download = file.name; a.click(); }
+}
+
+function deleteFile(id) {
+    let files = JSON.parse(localStorage.getItem('bio_files') || '[]');
+    files = files.filter(f => f.id !== id);
+    localStorage.setItem('bio_files', JSON.stringify(files));
+    renderFiles();
+    addNotification('🗑️ Fayl o\'chirildi', 'info');
+}
+
+// ============================================
+// TO'LOVLAR
+// ============================================
+function topupBalance() {
+    if (!currentUser) { showToast('❌ Avval tizimga kiring!', 'error'); return; }
+    const amount = parseFloat(document.getElementById('topupAmount').value);
+    if (!amount || amount <= 0) { showToast('❌ To\'g\'ri summa kiriting!', 'error'); return; }
+    currentUser.balance = (currentUser.balance || 0) + amount;
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    const idx = users.findIndex(u => u.username === currentUser.username);
+    if (idx !== -1) { users[idx].balance = currentUser.balance; localStorage.setItem('bio_users', JSON.stringify(users)); }
+    localStorage.setItem('bio_user', JSON.stringify(currentUser));
+    const tx = { id: Date.now(), type: 'deposit', amount, description: `Balansni to'ldirish`, date: new Date().toISOString(), username: currentUser.username };
+    const txs = JSON.parse(localStorage.getItem('bio_transactions') || '[]');
+    txs.unshift(tx);
+    localStorage.setItem('bio_transactions', JSON.stringify(txs));
+    updateUI(); renderTransactions();
+    showToast(`✅ ${amount} ${currentCurrency} balansga qo'shildi!`, 'success');
+    addNotification(`💰 ${amount} ${currentCurrency} balansga qo'shildi`, 'success');
+    document.getElementById('topupAmount').value = '';
+    checkAchievements(currentUser);
+}
+
+function renderTransactions() {
+    const container = document.getElementById('transactionList');
+    if (!container) return;
+    const txs = JSON.parse(localStorage.getItem('bio_transactions') || '[]');
+    const userTxs = txs.filter(t => t.username === currentUser?.username);
+    if (userTxs.length === 0) {
+        container.innerHTML = '<div style="color:#6a8a6a;text-align:center;padding:8px;font-size:12px;">📭 Hozircha tranzaksiyalar yo\'q</div>';
+        return;
+    }
+    container.innerHTML = userTxs.map(t => `
+        <div class="transaction-item">
+            <div>
+                <span style="font-weight:600;">${t.type === 'deposit' ? '➕' : '➖'} ${t.description}</span>
+                <div style="font-size:10px;color:#6a8a6a;">${new Date(t.date).toLocaleString()}</div>
+            </div>
+            <div class="tx-amount ${t.type === 'deposit' ? 'positive' : 'negative'}">
+                ${t.type === 'deposit' ? '+' : '-'} ${t.amount} ${currentCurrency}
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================
+// BO'LIMLAR
+// ============================================
+function showSection(id) {
+    document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    const section = document.getElementById('section-' + id);
+    if (section) section.classList.add('active');
+    const nav = document.querySelector(`.nav-item[onclick*="${id}"]`);
+    if (nav) nav.classList.add('active');
+    if (id === 'achievements') loadAchievements();
+    if (id === 'calendar') renderCalendar();
+    if (id === 'files') renderFiles();
+    if (id === 'transactions') renderTransactions();
+    if (id === 'doctors') renderDoctors();
+    if (id === 'shop') renderShop();
+    if (id === 'subscriptions') renderSubscriptions();
+    if (id === 'tokens') renderTokens();
+    if (id === 'tournaments') renderTournaments();
+    if (id === 'community') loadCommunity();
+    if (id === 'health') loadHealthData();
+    if (id === 'ranking') loadRanking();
+    if (id === 'packages') renderPackages();
+    // Mobil menyuni yopish
+    document.getElementById('sidebar').classList.remove('open');
+}
+
+// ============================================
+// CHAT
+// ============================================
+function quickSymptom(symptom) {
+    document.getElementById('chatInput').value = `Menda ${symptom} bor. Qanday dori ichishim kerak?`;
+    sendChat();
+}
+
+async function sendChat() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) { showToast('❌ Iltimos, xabar yozing!', 'error'); return; }
+    if (!currentUser) { showToast('❌ Avval tizimga kiring!', 'error'); return; }
+    currentUser.chatCount = (currentUser.chatCount || 0) + 1;
+    saveUser();
+    checkAchievements(currentUser);
+    const container = document.getElementById('chatMessages');
+    const time = new Date().toLocaleTimeString();
+    const userDiv = document.createElement('div');
+    userDiv.className = 'chat-msg user';
+    userDiv.innerHTML = `<div class="sender">👤 ${currentUser.username}</div>${msg}<span class="time">${time}</span>`;
+    container.appendChild(userDiv);
+    input.value = '';
+    container.scrollTop = container.scrollHeight;
+    const thinkingDiv = document.createElement('div');
+    thinkingDiv.className = 'chat-msg ai';
+    thinkingDiv.innerHTML = `<div class="sender">🧬 Dr. Limerence <span class="gemini-badge">🤖 Gemini AI</span></div><span class="ai-thinking">⏳ O'ylab ko'rayapman...</span>`;
+    container.appendChild(thinkingDiv);
+    container.scrollTop = container.scrollHeight;
+    document.getElementById('aiStatusText').textContent = '🤖 AI yozmoqda...';
+    document.getElementById('aiStatusText').style.color = '#f9a825';
+    document.getElementById('aiStatus').textContent = '🟡 Thinking...';
+    document.getElementById('aiStatus').className = 'status-badge offline';
+    try {
+        const response = await fetch(API + '/api/v2/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: currentUser.username, message: msg, language: currentLanguage })
+        });
+        const result = await response.json();
+        thinkingDiv.remove();
+        const aiDiv = document.createElement('div');
+        aiDiv.className = 'chat-msg ai';
+        aiDiv.innerHTML = `<div class="sender">🧬 Dr. Limerence <span class="gemini-badge">🤖 Gemini AI</span></div>${result.response || 'Javob olishda xatolik!'}<span class="time">${new Date().toLocaleTimeString()}</span>`;
+        container.appendChild(aiDiv);
+        container.scrollTop = container.scrollHeight;
+        document.getElementById('aiStatusText').textContent = '🤖 AI Online';
+        document.getElementById('aiStatusText').style.color = '#4caf50';
+        document.getElementById('aiStatus').textContent = '🟢 Online';
+        document.getElementById('aiStatus').className = 'status-badge online';
+        addXP(5);
+    } catch (error) {
+        thinkingDiv.remove();
+        showToast('❌ AI ga ulanishda xatolik! Offline rejim', 'error');
+        const fallback = [
+            '🩺 Simptomlaringizni tahlil qilaman. Ko\'proq suv iching (kuniga 2-3 litr).',
+            '🌡️ Tana haroratingiz normal. Kuzatishda davom eting.',
+            '🧘 Stress belgilari bor. Kuniga 10 daqiqa meditatsiya qiling.',
+            '💪 Immunitetingizni mustahkamlash uchun vitamin C qabul qiling.',
+            '⚠️ Og\'riq 3 kundan ortiq davom etsa, shifokorga murojaat qiling.',
+            '❤️ Yurak urishingiz normal (60-100 bpm).',
+            '🧬 Hujayra darajasida hech qanday anomaliya yo\'q.',
+            '🌿 Yalpiz yoki romashka choyi iching va dam oling.',
+            '🏃 Jismoniy faollikni oshiring - kuniga 30 daqiqa yurish.',
+            '🍎 Meva va sabzavotlarni ko\'proq iste\'mol qiling.'
+        ];
+        const aiDiv = document.createElement('div');
+        aiDiv.className = 'chat-msg ai';
+        aiDiv.innerHTML = `<div class="sender">🧬 Dr. Limerence <span class="gemini-badge">🤖 Offline</span></div>${fallback[Math.floor(Math.random() * fallback.length)]}<span class="time">${new Date().toLocaleTimeString()}</span>`;
+        container.appendChild(aiDiv);
+        container.scrollTop = container.scrollHeight;
+        document.getElementById('aiStatusText').textContent = '⚠️ Offline rejim';
+        document.getElementById('aiStatusText').style.color = '#ef5350';
+        document.getElementById('aiStatus').textContent = '🔴 Offline';
+        document.getElementById('aiStatus').className = 'status-badge offline';
+    }
+}
+
+// ============================================
+// DOCTORS
+// ============================================
+function renderDoctors() {
+    const container = document.getElementById('doctorsGrid');
+    if (!container) return;
+    const doctors = [
+        { id: 1, name: "Dr. Alimov", specialty: "Terapevt", experience: "10 yil", rating: 4.8, price: 50, currency: "USD", avatar: "👨‍⚕️" },
+        { id: 2, name: "Dr. Karimova", specialty: "Kardiolog", experience: "8 yil", rating: 4.9, price: 75, currency: "USD", avatar: "👩‍⚕️" },
+        { id: 3, name: "Dr. Rahimov", specialty: "Nevrolog", experience: "12 yil", rating: 4.7, price: 60, currency: "EUR", avatar: "👨‍⚕️" },
+        { id: 4, name: "Dr. Saidova", specialty: "Pediatr", experience: "6 yil", rating: 4.6, price: 45, currency: "USD", avatar: "👩‍⚕️" },
+        { id: 5, name: "Dr. Tursunov", specialty: "Oftalmolog", experience: "9 yil", rating: 4.8, price: 55, currency: "EUR", avatar: "👨‍⚕️" }
+    ];
+    container.innerHTML = doctors.map(d => `
+        <div class="doctor-card">
+            <div class="doc-avatar">${d.avatar}</div>
+            <div class="doc-name">${d.name}</div>
+            <div class="doc-specialty">${d.specialty} • ${d.experience} ⭐${d.rating}</div>
+            <div class="doc-price">${formatPrice(d.price, d.currency)}</div>
+            <button class="btn btn-primary btn-sm" onclick="bookDoctor(${d.id})"><i class="fas fa-calendar-check"></i> Yozilish</button>
+        </div>
+    `).join('');
+}
+
+function searchDoctors() {
+    const query = document.getElementById('doctorSearch').value.toLowerCase();
+    const container = document.getElementById('doctorsGrid');
+    if (!container) return;
+    const doctors = [
+        { id: 1, name: "Dr. Alimov", specialty: "Terapevt", experience: "10 yil", rating: 4.8, price: 50, currency: "USD", avatar: "👨‍⚕️" },
+        { id: 2, name: "Dr. Karimova", specialty: "Kardiolog", experience: "8 yil", rating: 4.9, price: 75, currency: "USD", avatar: "👩‍⚕️" },
+        { id: 3, name: "Dr. Rahimov", specialty: "Nevrolog", experience: "12 yil", rating: 4.7, price: 60, currency: "EUR", avatar: "👨‍⚕️" },
+        { id: 4, name: "Dr. Saidova", specialty: "Pediatr", experience: "6 yil", rating: 4.6, price: 45, currency: "USD", avatar: "👩‍⚕️" },
+        { id: 5, name: "Dr. Tursunov", specialty: "Oftalmolog", experience: "9 yil", rating: 4.8, price: 55, currency: "EUR", avatar: "👨‍⚕️" }
+    ];
+    const filtered = doctors.filter(d => d.name.toLowerCase().includes(query) || d.specialty.toLowerCase().includes(query));
+    if (filtered.length === 0) {
+        container.innerHTML = '<div style="padding:12px;text-align:center;color:#6a8a6a;font-size:13px;">Shifokor topilmadi</div>';
+        return;
+    }
+    container.innerHTML = filtered.map(d => `
+        <div class="doctor-card">
+            <div class="doc-avatar">${d.avatar}</div>
+            <div class="doc-name">${d.name}</div>
+            <div class="doc-specialty">${d.specialty} • ${d.experience}</div>
+            <div class="doc-price">${formatPrice(d.price, d.currency)}</div>
+            <button class="btn btn-primary btn-sm" onclick="bookDoctor(${d.id})"><i class="fas fa-calendar-check"></i> Yozilish</button>
+        </div>
+    `).join('');
+}
+
+function bookDoctor(id) {
+    if (!currentUser) { showToast('❌ Avval tizimga kiring!', 'error'); return; }
+    const doctors = [
+        { id: 1, name: "Dr. Alimov" }, { id: 2, name: "Dr. Karimova" },
+        { id: 3, name: "Dr. Rahimov" }, { id: 4, name: "Dr. Saidova" },
+        { id: 5, name: "Dr. Tursunov" }
+    ];
+    const doctor = doctors.find(d => d.id === id);
+    if (!doctor) return;
+    currentUser.doctorBooked = true;
+    saveUser();
+    checkAchievements(currentUser);
+    showToast(`✅ ${doctor.name} ga yozildingiz!`, 'success');
+    addNotification(`👨‍⚕️ ${doctor.name} ga yozildingiz`, 'info');
+    addXP(10);
+}
+
+// ============================================
+// SHOP
+// ============================================
+function renderShop() {
+    const container = document.getElementById('shopGrid');
+    if (!container) return;
+    const medicines = [
+        { name: "Paracetamol", dosage: "500mg", times: "3x kun", price: 15, currency: "USD", icon: "💊" },
+        { name: "Ibuprofen", dosage: "400mg", times: "2x kun", price: 25, currency: "USD", icon: "💊" },
+        { name: "Ketorol", dosage: "10mg", times: "2x kun", price: 20, currency: "EUR", icon: "💊" },
+        { name: "Nimesulid", dosage: "100mg", times: "2x kun", price: 18, currency: "USD", icon: "💊" },
+        { name: "No-shpa", dosage: "40mg", times: "2x kun", price: 22, currency: "EUR", icon: "💊" },
+        { name: "Omez", dosage: "20mg", times: "1x kun", price: 28, currency: "USD", icon: "💊" },
+        { name: "Aspirin Cardio", dosage: "100mg", times: "1x kun", price: 30, currency: "USD", icon: "💊" },
+        { name: "Cetirizine", dosage: "10mg", times: "1x kun", price: 15, currency: "USD", icon: "💊" }
+    ];
+    container.innerHTML = medicines.map(m => `
+        <div class="doctor-card">
+            <div class="doc-avatar">${m.icon}</div>
+            <div class="doc-name">${m.name}</div>
+            <div class="doc-specialty">${m.dosage} | ${m.times}</div>
+            <div class="doc-price">${formatPrice(m.price, m.currency)}</div>
+            <button class="btn btn-primary btn-sm" onclick="buyMedicine('${m.name}', ${m.price}, '${m.currency}')"><i class="fas fa-shopping-cart"></i> Sotib olish</button>
+        </div>
+    `).join('');
+}
+
+function searchShop() {
+    const query = document.getElementById('shopSearch').value.toLowerCase();
+    const container = document.getElementById('shopGrid');
+    if (!container) return;
+    const medicines = [
+        { name: "Paracetamol", dosage: "500mg", times: "3x kun", price: 15, currency: "USD", icon: "💊" },
+        { name: "Ibuprofen", dosage: "400mg", times: "2x kun", price: 25, currency: "USD", icon: "💊" },
+        { name: "Ketorol", dosage: "10mg", times: "2x kun", price: 20, currency: "EUR", icon: "💊" },
+        { name: "Nimesulid", dosage: "100mg", times: "2x kun", price: 18, currency: "USD", icon: "💊" },
+        { name: "No-shpa", dosage: "40mg", times: "2x kun", price: 22, currency: "EUR", icon: "💊" },
+        { name: "Omez", dosage: "20mg", times: "1x kun", price: 28, currency: "USD", icon: "💊" },
+        { name: "Aspirin Cardio", dosage: "100mg", times: "1x kun", price: 30, currency: "USD", icon: "💊" },
+        { name: "Cetirizine", dosage: "10mg", times: "1x kun", price: 15, currency: "USD", icon: "💊" }
+    ];
+    const filtered = medicines.filter(m => m.name.toLowerCase().includes(query));
+    if (filtered.length === 0) {
+        container.innerHTML = '<div style="padding:12px;text-align:center;color:#6a8a6a;font-size:13px;">Hech qanday dori topilmadi</div>';
+        return;
+    }
+    container.innerHTML = filtered.map(m => `
+        <div class="doctor-card">
+            <div class="doc-avatar">${m.icon}</div>
+            <div class="doc-name">${m.name}</div>
+            <div class="doc-specialty">${m.dosage} | ${m.times}</div>
+            <div class="doc-price">${formatPrice(m.price, m.currency)}</div>
+            <button class="btn btn-primary btn-sm" onclick="buyMedicine('${m.name}', ${m.price}, '${m.currency}')"><i class="fas fa-shopping-cart"></i> Sotib olish</button>
+        </div>
+    `).join('');
+}
+
+function shopAI() {
+    const resultDiv = document.getElementById('shopAIResult');
+    if (!resultDiv) return;
+    resultDiv.style.display = 'block';
+    const suggestions = [
+        "💡 Sizga eng mos dori: Paracetamol - bosh og'rig'i uchun",
+        "💡 Immunitetingizni mustahkamlash uchun: Vitamin C + D",
+        "💡 Allergiya uchun eng yaxshi: Cetirizine 10mg",
+        "💡 Yurak salomatligi uchun: Aspirin Cardio 100mg",
+        "💡 Qorin og'rig'i uchun: No-shpa 40mg"
+    ];
+    resultDiv.innerHTML = `<div style="color:#4caf50;font-weight:600;">🤖 AI Yordamchi:</div><div style="margin-top:6px;">${suggestions[Math.floor(Math.random() * suggestions.length)]}</div>`;
+}
+
+function buyMedicine(name, price, currency) {
+    if (!currentUser) { showToast('❌ Avval tizimga kiring!', 'error'); return; }
+    const userBalance = currentUser.balance || 0;
+    if (userBalance < price) { showToast('❌ Balans yetarli emas!', 'error'); return; }
+    if (!confirm(`${name} ni ${formatPrice(price, currency)} ga sotib olasizmi?`)) return;
+    currentUser.balance -= price;
+    currentUser.shopCount = (currentUser.shopCount || 0) + 1;
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    const idx = users.findIndex(u => u.username === currentUser.username);
+    if (idx !== -1) { users[idx].balance = currentUser.balance; users[idx].shopCount = currentUser.shopCount; localStorage.setItem('bio_users', JSON.stringify(users)); }
+    localStorage.setItem('bio_user', JSON.stringify(currentUser));
+    updateUI();
+    showToast(`✅ ${name} sotib olindi!`, 'success');
+    checkAchievements(currentUser);
+    addXP(15);
+}
+
+// ============================================
+// SUBSCRIPTIONS
+// ============================================
+function renderSubscriptions() {
+    const container = document.getElementById('subscriptionGrid');
+    if (!container) return;
+    const subs = [
+        { id: "basic", name: "🌱 Basic", price: 29, currency: "USD", features: ["Cheklangan konsultatsiya", "5 ta dori", "24/7 yordam"] },
+        { id: "pro", name: "💪 Pro", price: 59, currency: "EUR", features: ["Cheksiz konsultatsiya", "10 ta dori", "AI chat", "Shaxsiy shifokor"] },
+        { id: "premium", name: "👑 Premium", price: 99, currency: "USD", features: ["Cheksiz konsultatsiya", "Cheksiz dori", "AI chat", "Tez yetkazib berish"] }
+    ];
+    container.innerHTML = subs.map(s => `
+        <div class="subscription-card ${s.id === 'pro' ? 'popular' : ''}">
+            ${s.id === 'pro' ? '<div class="popular-badge-pos">⭐ POPULAR</div>' : ''}
+            <div class="sub-price">${formatPrice(s.price, s.currency)}</div>
+            <div class="sub-name">${s.name}</div>
+            <ul class="sub-features">${s.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('')}</ul>
+            <button class="btn btn-primary btn-sm" onclick="subscribe('${s.id}')"><i class="fas fa-crown"></i> Obuna bo'lish</button>
+        </div>
+    `).join('');
+}
+
+function subscribe(id) {
+    if (!currentUser) { showToast('❌ Avval tizimga kiring!', 'error'); return; }
+    const subs = [
+        { id: "basic", name: "🌱 Basic", price: 29, currency: "USD" },
+        { id: "pro", name: "💪 Pro", price: 59, currency: "EUR" },
+        { id: "premium", name: "👑 Premium", price: 99, currency: "USD" }
+    ];
+    const sub = subs.find(s => s.id === id);
+    if (!sub) return;
+    if (currentUser.balance < sub.price) { showToast('❌ Balans yetarli emas!', 'error'); return; }
+    if (!confirm(`${sub.name} ga ${formatPrice(sub.price, sub.currency)} ga obuna bo'lasizmi?`)) return;
+    currentUser.balance -= sub.price;
+    currentUser.subscription = id;
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    const idx = users.findIndex(u => u.username === currentUser.username);
+    if (idx !== -1) { users[idx].balance = currentUser.balance; users[idx].subscription = id; localStorage.setItem('bio_users', JSON.stringify(users)); }
+    localStorage.setItem('bio_user', JSON.stringify(currentUser));
+    updateUI();
+    showToast(`✅ ${sub.name} ga obuna bo'ldingiz!`, 'success');
+    checkAchievements(currentUser);
+    addXP(20);
+    addNotification(`👑 ${sub.name} ga obuna bo'ldingiz`, 'success');
+}
+
+// ============================================
+// PACKAGES
+// ============================================
+function renderPackages() {
+    const container = document.getElementById('packagesGrid');
+    if (!container) return;
+    const packages = [
+        { name: "🌟 Starter", price: 10, currency: "USD", desc: "Boshlang'ich" },
+        { name: "💪 Optimized", price: 50, currency: "USD", desc: "Optimal" },
+        { name: "🔥 Advanced", price: 100, currency: "USD", desc: "Kengaytirilgan", popular: true },
+        { name: "👑 Immortal", price: 500, currency: "USD", desc: "Cheksiz" },
+        { name: "🧬 Bio Pro", price: 250, currency: "EUR", desc: "Professional" },
+        { name: "💎 Elite", price: 1000, currency: "USD", desc: "Elita" }
+    ];
+    container.innerHTML = packages.map(p => `
+        <div class="package-card">
+            <div class="price">${formatPrice(p.price, p.currency)}</div>
+            <div class="name">${p.name}</div>
+            <div class="desc">${p.desc}</div>
+            ${p.popular ? '<span class="popular-badge">⭐ POPULAR</span>' : ''}
+            <button class="btn btn-gold btn-sm" onclick="buyPackage('${p.name}', ${p.price})">Sotib olish</button>
+        </div>
+    `).join('');
+}
+
+function buyPackage(name, price) {
+    if (!currentUser) { showToast('❌ Avval tizimga kiring!', 'error'); return; }
+    if (currentUser.balance < price) { showToast('❌ Balans yetarli emas!', 'error'); return; }
+    if (!confirm(`${name} paketini ${formatPrice(price, currentCurrency)} ga sotib olasizmi?`)) return;
+    currentUser.balance -= price;
+    currentUser.tokens = (currentUser.tokens || 0) + 15;
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    const idx = users.findIndex(u => u.username === currentUser.username);
+    if (idx !== -1) { users[idx].balance = currentUser.balance; users[idx].tokens = currentUser.tokens; localStorage.setItem('bio_users', JSON.stringify(users)); }
+    localStorage.setItem('bio_user', JSON.stringify(currentUser));
+    updateUI();
+    showToast(`✅ ${name} sotib olindi! +15 token`, 'success');
+    loadStats();
+    checkAchievements(currentUser);
+    addXP(25);
+}
+
+// ============================================
+// TOKENS
+// ============================================
+function renderTokens() {
+    const container = document.getElementById('tokenGrid');
+    if (!container) return;
+    const tokens = [
+        { name: "🟢 Green", price: 0.50, change: "+12.5%" },
+        { name: "🔵 Blue", price: 1.20, change: "+8.3%" },
+        { name: "🟡 Gold", price: 2.80, change: "+15.2%" },
+        { name: "🔴 Red", price: 0.90, change: "-3.1%" },
+        { name: "🟣 Purple", price: 3.40, change: "+22.1%" },
+        { name: "🟠 Orange", price: 1.80, change: "+6.7%" },
+        { name: "⚪ Silver", price: 0.70, change: "-1.2%" },
+        { name: "💎 Diamond", price: 5.20, change: "+18.9%" },
+        { name: "🌟 Star", price: 4.10, change: "+25.4%" },
+        { name: "🌙 Moon", price: 2.30, change: "+9.8%" }
+    ];
+    container.innerHTML = tokens.map(t => `
+        <div class="token-card">
+            <span class="token-icon">${t.name.split(' ')[0]}</span>
+            <div class="token-name">${t.name.split(' ')[1]}</div>
+            <div class="token-value">${formatPrice(t.price, 'USD')}</div>
+            <div class="token-change ${t.change.startsWith('+') ? '' : 'down'}">${t.change}</div>
+        </div>
+    `).join('');
+}
+
+// ============================================
+// TOURNAMENTS
+// ============================================
+function renderTournaments() {
+    const container = document.getElementById('tournamentGrid');
+    if (!container) return;
+    const tournaments = [
+        { name: "🏆 Bio Cup", prize: "500", currency: "USD", players: 128, status: "Active" },
+        { name: "🥇 DNA Masters", prize: "1000", currency: "EUR", players: 256, status: "Active" },
+        { name: "🏅 Genome War", prize: "250", currency: "USD", players: 64, status: "Upcoming" },
+        { name: "🎯 Lab Challenge", prize: "750", currency: "EUR", players: 192, status: "Active" }
+    ];
+    container.innerHTML = tournaments.map(t => `
+        <div class="tournament-card">
+            <div class="t-icon">${t.name.split(' ')[0]}</div>
+            <div class="t-name">${t.name.split(' ').slice(1).join(' ')}</div>
+            <div class="t-prize">${formatPrice(parseFloat(t.prize), t.currency)}</div>
+            <div class="t-players">👥 ${t.players} o'yinchi • ${t.status}</div>
+            <button class="btn btn-primary btn-sm" onclick="joinTournament('${t.name}')"><i class="fas fa-sign-in-alt"></i> Qo'shilish</button>
+        </div>
+    `).join('');
+}
+
+function joinTournament(name) {
+    if (!currentUser) { showToast('❌ Avval tizimga kiring!', 'error'); return; }
+    currentUser.tournamentJoined = true;
+    saveUser();
+    checkAchievements(currentUser);
+    showToast(`✅ ${name} turniriga qo'shildingiz!`, 'success');
+    addNotification(`🏆 ${name} turniriga qo'shildingiz`, 'success');
+    addXP(15);
+}
+
+// ============================================
+// HEALTH
+// ============================================
+function saveHealthData() {
+    if (!currentUser) { showToast('❌ Avval tizimga kiring!', 'error'); return; }
+    const bp = document.getElementById('bloodPressure').value;
+    const heart = document.getElementById('heartRate').value;
+    const weight = document.getElementById('weight').value;
+    const steps = document.getElementById('steps').value;
+    if (!bp && !heart && !weight && !steps) {
+        showToast('❌ Hech qanday ma\'lumot kiritilmadi!', 'error');
+        return;
+    }
+    const healthData = JSON.parse(localStorage.getItem('health_data') || '[]');
+    const data = {
+        id: Date.now(),
+        username: currentUser.username,
+        blood_pressure: bp || '--/--',
+        heart_rate: heart || '--',
+        weight: weight || '--',
+        steps: steps || '--',
+        created_at: new Date().toISOString()
+    };
+    healthData.push(data);
+    localStorage.setItem('health_data', JSON.stringify(healthData));
+    showToast('✅ Salomatlik ma\'lumotlari saqlandi!', 'success');
+    loadHealthData();
+    checkAchievements(currentUser);
+    addXP(10);
+    document.getElementById('bloodPressure').value = '';
+    document.getElementById('heartRate').value = '';
+    document.getElementById('weight').value = '';
+    document.getElementById('steps').value = '';
+}
+
+function loadHealthData() {
+    const healthData = JSON.parse(localStorage.getItem('health_data') || '[]');
+    const userData = healthData.filter(h => h.username === currentUser?.username);
+    if (userData.length > 0) {
+        const last = userData[userData.length - 1];
+        document.getElementById('lastBP').textContent = last.blood_pressure || '--/--';
+        document.getElementById('lastHeart').textContent = last.heart_rate || '--';
+        document.getElementById('lastWeight').textContent = last.weight || '--';
+        document.getElementById('lastSteps').textContent = last.steps || '--';
+    }
+    const container = document.getElementById('healthHistory');
+    if (!container) return;
+    if (userData.length === 0) {
+        container.innerHTML = '<div style="padding:8px;text-align:center;color:#6a8a6a;font-size:12px;">📭 Hozircha ma\'lumotlar yo\'q</div>';
+        return;
+    }
+    container.innerHTML = userData.slice().reverse().map(d => `
+        <div style="background:#0a0e0a;border:1px solid #2a3a2a;border-radius:6px;padding:6px 10px;margin-bottom:4px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:11px;">
+            <span><i class="fas fa-calendar"></i> ${new Date(d.created_at).toLocaleDateString()}</span>
+            <span><i class="fas fa-tint"></i> ${d.blood_pressure}</span>
+            <span><i class="fas fa-heart"></i> ${d.heart_rate}</span>
+            <span><i class="fas fa-weight"></i> ${d.weight} kg</span>
+            <span><i class="fas fa-shoe-prints"></i> ${d.steps}</span>
+        </div>
+    `).join('');
+}
+
+// ============================================
+// COMMUNITY
+// ============================================
+function loadCommunity() {
+    const posts = JSON.parse(localStorage.getItem('bio_posts') || '[]');
+    const container = document.getElementById('communityFeed');
+    if (!container) return;
+    if (posts.length === 0) {
+        container.innerHTML = '<div style="padding:12px;text-align:center;color:#6a8a6a;font-size:13px;">📭 Hozircha postlar yo\'q</div>';
+        return;
+    }
+    container.innerHTML = posts.map(p => `
+        <div class="post-card">
+            <div class="post-header">
+                <div class="post-avatar">🧬</div>
+                <div><div class="post-author">${p.username}</div><div class="post-role">Explorer</div></div>
+                <span class="post-time">${new Date(p.time).toLocaleString()}</span>
+            </div>
+            <div class="post-text">${p.text}</div>
+            <div class="post-tags"><span>#BioTech</span><span>#Science</span></div>
+            <div class="post-actions">
+                <span onclick="likePost(${p.id})"><i class="fas fa-heart"></i> ${p.likes || 0}</span>
+                <span><i class="fas fa-comment"></i> ${(p.comments || []).length}</span>
+                <span><i class="fas fa-share"></i> Share</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+function createPost() {
+    const input = document.getElementById('postInput');
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
+    if (!currentUser) { showToast('❌ Avval tizimga kiring!', 'error'); return; }
+    const posts = JSON.parse(localStorage.getItem('bio_posts') || '[]');
+    const post = { id: Date.now(), username: currentUser.username, text, time: new Date().toISOString(), likes: 0, comments: [] };
+    posts.unshift(post);
+    localStorage.setItem('bio_posts', JSON.stringify(posts));
+    input.value = '';
+    loadCommunity();
+    showToast('✅ Post joylandi!', 'success');
+    checkAchievements(currentUser);
+    addXP(10);
+}
+
+function likePost(id) {
+    const posts = JSON.parse(localStorage.getItem('bio_posts') || '[]');
+    const post = posts.find(p => p.id === id);
+    if (post) { post.likes = (post.likes || 0) + 1; localStorage.setItem('bio_posts', JSON.stringify(posts)); loadCommunity(); }
+}
+
+// ============================================
+// RANKING
+// ============================================
+function loadRanking() {
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    const sorted = [...users].sort((a, b) => (b.balance || 0) - (a.balance || 0));
+    const container = document.getElementById('rankingGrid');
+    if (!container) return;
+    if (sorted.length === 0) {
+        container.innerHTML = '<div style="text-align:center;color:#6a8a6a;padding:12px;font-size:13px;">📭 Hozircha reyting mavjud emas</div>';
+        return;
+    }
+    const medals = ['🥇', '🥈', '🥉'];
+    const classes = ['gold', 'silver', 'bronze'];
+    container.innerHTML = sorted.slice(0, 10).map((u, i) => `
+        <div class="ranking-item">
+            <span class="rank ${i < 3 ? classes[i] : ''}">${i < 3 ? medals[i] : '#' + (i + 1)}</span>
+            <span class="r-avatar">🧬</span>
+            <span class="r-name">${u.username}</span>
+            <span class="r-score">${formatPrice(u.balance || 0, currentCurrency)}</span>
+        </div>
+    `).join('');
+}
+
+// ============================================
+// ADMIN
+// ============================================
+function adminLogin() {
+    const user = document.getElementById('adminUser').value;
+    const pass = document.getElementById('adminPass').value;
+    if (user === 'CEO' && pass === '12345678') {
+        document.getElementById('adminContent').style.display = 'block';
+        loadAdminData();
+        showToast('✅ Admin paneliga kirdingiz!', 'success');
+    } else {
+        showToast('❌ Noto\'g\'ri admin!', 'error');
+    }
+}
+
+function loadAdminData() {
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    document.getElementById('adminUsers').textContent = users.length || 0;
+    document.getElementById('adminTokens').textContent = users.reduce((s, u) => s + (u.tokens || 0), 0);
+    document.getElementById('adminBalance').textContent = users.reduce((s, u) => s + (u.balance || 0), 0);
+    const table = document.getElementById('adminTable');
+    if (!table) return;
+    if (users.length === 0) {
+        table.innerHTML = '<p style="color:#6a8a6a;padding:8px;text-align:center;font-size:12px;">📭 Hozircha foydalanuvchilar yo\'q</p>';
+    } else {
+        table.innerHTML = `
+            <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                <thead><tr><th style="text-align:left;padding:4px 6px;color:#6a8a6a;border-bottom:1px solid #2a3a2a;">Username</th><th style="text-align:left;padding:4px 6px;color:#6a8a6a;border-bottom:1px solid #2a3a2a;">Email</th><th style="text-align:left;padding:4px 6px;color:#6a8a6a;border-bottom:1px solid #2a3a2a;">Balans</th><th style="text-align:left;padding:4px 6px;color:#6a8a6a;border-bottom:1px solid #2a3a2a;">Token</th><th style="text-align:left;padding:4px 6px;color:#6a8a6a;border-bottom:1px solid #2a3a2a;">Daraja</th><th style="text-align:left;padding:4px 6px;color:#6a8a6a;border-bottom:1px solid #2a3a2a;">Role</th></tr></thead>
+                <tbody>${users.map(u => `<tr><td style="padding:4px 6px;border-bottom:1px solid #1a231a;"><strong>${u.username}</strong></td><td style="padding:4px 6px;border-bottom:1px solid #1a231a;color:#6a8a6a;">${u.email || '-'}</td><td style="padding:4px 6px;border-bottom:1px solid #1a231a;">${formatPrice(u.balance || 0, currentCurrency)}</td><td style="padding:4px 6px;border-bottom:1px solid #1a231a;">${u.tokens || 0}</td><td style="padding:4px 6px;border-bottom:1px solid #1a231a;">${u.level || 1}</td><td style="padding:4px 6px;border-bottom:1px solid #1a231a;"><span class="badge ${u.isAdmin ? 'badge-admin' : 'badge-user'}">${u.isAdmin ? 'Admin' : 'User'}</span></td></tr>`).join('')}</tbody>
+            </table>
+        `;
+    }
+}
+
+// ============================================
+// CEO FUNCTIONS
+// ============================================
+function generateAIIdeas() {
+    const resultDiv = document.getElementById('ceoResult');
+    if (!resultDiv) return;
+    resultDiv.style.display = 'block';
+    const ideas = [
+        "🚀 AI asosida shaxsiy salomatlik rejasi yaratish",
+        "🧬 Genom tahlili va kasallik xavfini baholash",
+        "💊 AI yordamida dori-do'konlar narxlarini taqqoslash",
+        "🏥 Virtual shifokor konsultatsiyasi 24/7",
+        "📊 Sog'lik ma'lumotlarini blokcheynda saqlash",
+        "🤖 AI yordamida ovqatlanish rejasi tuzish",
+        "🧘 Meditatsiya va stress boshqaruvi AI",
+        "🏃 Jismoniy mashqlar AI yordamchisi",
+        "🧠 Miya faoliyatini kuzatish AI",
+        "💤 Uyqu sifatini tahlil qilish va yaxshilash"
+    ];
+    resultDiv.innerHTML = `
+        <div style="color:#ff6b6b;font-weight:700;font-size:16px;">🤖 AI Goyalar</div>
+        <div style="margin-top:8px;">${ideas.map((idea, i) => `<div style="padding:4px 0;border-bottom:1px solid #1a0a0a;display:flex;align-items:center;gap:6px;font-size:13px;"><span style="color:#ff6b6b;">✨</span> ${idea}</div>`).join('')}</div>
+        <div style="margin-top:8px;color:#6a6a6a;font-size:11px;">💡 ${ideas.length} ta yangi g'oya yaratildi</div>
+    `;
+    addNotification('🤖 AI Goyalar yaratildi!', 'success');
+}
+
+function loadCEOUsers() {
+    const resultDiv = document.getElementById('ceoResult');
+    if (!resultDiv) return;
+    resultDiv.style.display = 'block';
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    if (users.length === 0) {
+        resultDiv.innerHTML = '<div style="color:#6a6a6a;font-size:13px;">📭 Hozircha foydalanuvchilar yo\'q</div>';
+        return;
+    }
+    resultDiv.innerHTML = `
+        <div style="color:#ff6b6b;font-weight:700;font-size:16px;">👥 Foydalanuvchilar (${users.length})</div>
+        <div style="margin-top:8px;max-height:250px;overflow-y:auto;">
+            ${users.map(u => `
+                <div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #1a0a0a;align-items:center;font-size:12px;">
+                    <div><strong>${u.username}</strong> <span style="color:#6a6a6a;font-size:10px;">${u.email || '-'}</span></div>
+                    <div style="display:flex;gap:8px;font-size:11px;">
+                        <span style="color:#ffb300;">${formatPrice(u.balance || 0, currentCurrency)}</span>
+                        <span style="color:#4caf50;">🎯 ${u.tokens}</span>
+                        <span style="color:#66bb6a;">🏅 ${u.level || 1}</span>
+                        <span class="badge ${u.isAdmin ? 'badge-admin' : 'badge-user'}">${u.isAdmin ? 'Admin' : 'User'}</span>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+function showCEOBalance() {
+    const resultDiv = document.getElementById('ceoResult');
+    if (!resultDiv) return;
+    resultDiv.style.display = 'block';
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    const totalBalance = users.reduce((s, u) => s + (u.balance || 0), 0);
+    const totalTokens = users.reduce((s, u) => s + (u.tokens || 0), 0);
+    resultDiv.innerHTML = `
+        <div style="color:#ff6b6b;font-weight:700;font-size:16px;">💰 Balans va Tokenlar</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px;">
+            <div style="background:#0a0e0a;padding:10px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;color:#ffb300;">💰</div>
+                <div style="font-size:18px;font-weight:800;color:#ffb300;">${formatPrice(totalBalance, currentCurrency)}</div>
+                <div style="color:#6a6a6a;font-size:10px;">Umumiy Balans</div>
+            </div>
+            <div style="background:#0a0e0a;padding:10px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;color:#4caf50;">🎯</div>
+                <div style="font-size:18px;font-weight:800;color:#4caf50;">${totalTokens}</div>
+                <div style="color:#6a6a6a;font-size:10px;">Umumiy Tokenlar</div>
+            </div>
+            <div style="background:#0a0e0a;padding:10px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;color:#66bb6a;">👥</div>
+                <div style="font-size:18px;font-weight:800;color:#66bb6a;">${users.length}</div>
+                <div style="color:#6a6a6a;font-size:10px;">Foydalanuvchilar</div>
+            </div>
+        </div>
+    `;
+}
+
+function showCEOAanalytics() {
+    const resultDiv = document.getElementById('ceoResult');
+    if (!resultDiv) return;
+    resultDiv.style.display = 'block';
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    const posts = JSON.parse(localStorage.getItem('bio_posts') || '[]');
+    const health = JSON.parse(localStorage.getItem('health_data') || '[]');
+    const files = JSON.parse(localStorage.getItem('bio_files') || '[]');
+    resultDiv.innerHTML = `
+        <div style="color:#ff6b6b;font-weight:700;font-size:16px;">📊 Analytics</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:8px;">
+            <div style="background:#0a0e0a;padding:8px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;">👥</div>
+                <div style="font-size:16px;font-weight:800;color:#66bb6a;">${users.length}</div>
+                <div style="color:#6a6a6a;font-size:9px;">Foydalanuvchilar</div>
+            </div>
+            <div style="background:#0a0e0a;padding:8px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;">📝</div>
+                <div style="font-size:16px;font-weight:800;color:#66bb6a;">${posts.length}</div>
+                <div style="color:#6a6a6a;font-size:9px;">Postlar</div>
+            </div>
+            <div style="background:#0a0e0a;padding:8px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;">❤️</div>
+                <div style="font-size:16px;font-weight:800;color:#66bb6a;">${posts.reduce((s, p) => s + (p.likes || 0), 0)}</div>
+                <div style="color:#6a6a6a;font-size:9px;">Jami Likes</div>
+            </div>
+            <div style="background:#0a0e0a;padding:8px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;">🏥</div>
+                <div style="font-size:16px;font-weight:800;color:#66bb6a;">${health.length}</div>
+                <div style="color:#6a6a6a;font-size:9px;">Sog'lik yozuvlari</div>
+            </div>
+            <div style="background:#0a0e0a;padding:8px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;">📂</div>
+                <div style="font-size:16px;font-weight:800;color:#66bb6a;">${files.length}</div>
+                <div style="color:#6a6a6a;font-size:9px;">Fayllar</div>
+            </div>
+            <div style="background:#0a0e0a;padding:8px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;">🏅</div>
+                <div style="font-size:16px;font-weight:800;color:#66bb6a;">${achievements.filter(a => a.unlocked).length}</div>
+                <div style="color:#6a6a6a;font-size:9px;">Yutuqlar</div>
+            </div>
+        </div>
+        <div style="margin-top:8px;color:#6a6a6a;font-size:11px;">📈 O'sish: ${users.length > 0 ? '+' + Math.round(Math.random() * 20) : 0}%</div>
+    `;
+}
+
+function generateAIStrategy() {
+    const resultDiv = document.getElementById('ceoResult');
+    if (!resultDiv) return;
+    resultDiv.style.display = 'block';
+    const strategies = [
+        "🎯 AI yordamida foydalanuvchilarni jalb qilish strategiyasi",
+        "🧬 Genom ma'lumotlarini monetizatsiya qilish",
+        "💊 AI asosida shaxsiy dori tavsiyalari",
+        "🏥 Virtual klinika tashkil qilish",
+        "📊 Big Data yordamida salomatlik trendlarini aniqlash",
+        "🤖 AI chatbot orqali 24/7 yordam xizmati"
+    ];
+    resultDiv.innerHTML = `
+        <div style="color:#ff6b6b;font-weight:700;font-size:16px;">🎯 AI Strategiyalar</div>
+        <div style="margin-top:8px;">${strategies.map((s, i) => `<div style="padding:4px 0;border-bottom:1px solid #1a0a0a;display:flex;align-items:center;gap:6px;font-size:13px;"><span style="color:#ff6b6b;">⚡</span> ${s}</div>`).join('')}</div>
+        <div style="margin-top:8px;color:#6a6a6a;font-size:11px;">💡 ${strategies.length} ta strategiya yaratildi</div>
+    `;
+}
+
+function showSystemControl() {
+    const resultDiv = document.getElementById('ceoResult');
+    if (!resultDiv) return;
+    resultDiv.style.display = 'block';
+    const users = JSON.parse(localStorage.getItem('bio_users') || '[]');
+    resultDiv.innerHTML = `
+        <div style="color:#ff6b6b;font-weight:700;font-size:16px;">🛡️ System Control</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px;">
+            <div style="background:#0a0e0a;padding:10px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;color:#4caf50;">🟢</div>
+                <div style="font-size:14px;font-weight:600;">Online</div>
+                <div style="color:#6a6a6a;font-size:10px;">Tizim holati</div>
+                <button class="btn btn-ceo btn-sm" style="margin-top:4px;font-size:10px;" onclick="showToast('🔄 Tizim qayta ishga tushirilmoqda...', 'info')">Qayta ishga tushirish</button>
+            </div>
+            <div style="background:#0a0e0a;padding:10px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;">👥</div>
+                <div style="font-size:14px;font-weight:600;">${users.length}</div>
+                <div style="color:#6a6a6a;font-size:10px;">Foydalanuvchilar</div>
+            </div>
+            <div style="background:#0a0e0a;padding:10px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;">💾</div>
+                <div style="font-size:14px;font-weight:600;">${(Math.random() * 50 + 50).toFixed(0)}%</div>
+                <div style="color:#6a6a6a;font-size:10px;">Xotira</div>
+            </div>
+            <div style="background:#0a0e0a;padding:10px;border-radius:6px;text-align:center;border:1px solid #1a0a0a;">
+                <div style="font-size:20px;">⚡</div>
+                <div style="font-size:14px;font-weight:600;">${(Math.random() * 30 + 20).toFixed(0)}%</div>
+                <div style="color:#6a6a6a;font-size:10px;">CPU</div>
+            </div>
+        </div>
+        <div style="margin-top:8px;padding:10px;background:#0a0e0a;border-radius:6px;border:1px solid #1a0a0a;">
+            <div style="color:#6a6a6a;font-size:11px;">📋 Tizim xabarlari:</div>
+            <div style="font-size:11px;color:#4caf50;">✅ Barcha tizimlar normal ishlamoqda</div>
+            <div style="font-size:11px;color:#4caf50;">✅ 24/7 monitoring faol</div>
+            <div style="font-size:11px;color:#4caf50;">✅ AI sozlamalari optimallashgan</div>
+            <div style="font-size:11px;color:#4caf50;">✅ ${users.length} ta foydalanuvchi faol</div>
+        </div>
+    `;
+}
+
+// ============================================
+// CHARTS
+// ============================================
+function initCharts() {
+    new Chart(document.getElementById('portfolioChart'), {
+        type: 'line',
+        data: {
+            labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'],
+            datasets: [
+                { label: 'Progen', data: [65, 78, 82, 95, 110, 135, 155], borderColor: '#4caf50', backgroundColor: 'rgba(76,175,80,0.1)', tension: 0.4, fill: true, pointRadius: 3 },
+                { label: 'Analytics', data: [45, 55, 70, 85, 100, 120, 140], borderColor: '#42a5f5', backgroundColor: 'rgba(66,165,245,0.1)', tension: 0.4, fill: true, pointRadius: 3 }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#6a8a6a', font: { size: 8 } } },
+                y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#6a8a6a', font: { size: 8 } }, beginAtZero: true }
+            }
+        }
+    });
+    new Chart(document.getElementById('networkChart'), {
+        type: 'line',
+        data: {
+            labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'],
+            datasets: [{ label: 'Network Health', data: [95, 92, 88, 85, 90, 95, 100], borderColor: '#4caf50', backgroundColor: 'rgba(76,175,80,0.1)', tension: 0.4, fill: true, pointRadius: 3 }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#6a8a6a', font: { size: 8 } } },
+                y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#6a8a6a', font: { size: 8 } }, min: 0, max: 100 }
+            }
+        }
+    });
+}
+
+// ============================================
+// AI STATUS
+// ============================================
+async function checkAIStatus() {
+    try {
+        const res = await fetch(API + '/api/v2/health');
+        const data = await res.json();
+        const status = document.getElementById('aiStatus');
+        const statusText = document.getElementById('aiStatusText');
+        if (data.gemini === 'online') {
+            if (status) { status.textContent = '🟢 Online'; status.className = 'status-badge online'; }
+            if (statusText) { statusText.textContent = '🤖 AI Online'; statusText.style.color = '#4caf50'; }
+        } else {
+            if (status) { status.textContent = '🟡 Offline'; status.className = 'status-badge offline'; }
+            if (statusText) { statusText.textContent = '⚠️ Offline rejim'; statusText.style.color = '#ef5350'; }
+        }
+    } catch (e) {
+        const status = document.getElementById('aiStatus');
+        const statusText = document.getElementById('aiStatusText');
+        if (status) { status.textContent = '🔴 Offline'; status.className = 'status-badge offline'; }
+        if (statusText) { statusText.textContent = '⚠️ Server ulanishi yo\'q'; statusText.style.color = '#ef5350'; }
+    }
+}
+
+// ============================================
+// KEYBOARD SHORTCUTS
+// ============================================
+document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && e.key === 'k') { e.preventDefault(); if (!currentUser) openModal(); }
+    if (e.key === 'Escape') { closeModal(); closeCEOModal(); document.getElementById('notifDropdown').classList.remove('show'); }
+});
+
+// ============================================
+// DRAG & DROP
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.getElementById('uploadArea');
+    if (uploadArea) {
+        uploadArea.addEventListener('dragover', function(e) { e.preventDefault(); this.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', function(e) { e.preventDefault(); this.classList.remove('dragover'); });
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            const input = document.getElementById('fileInput');
+            if (input) {
+                const dt = new DataTransfer();
+                for (let f of files) dt.items.add(f);
+                input.files = dt.files;
+                handleFileUpload({ target: input });
+            }
+        });
+    }
+});
+
+// ============================================
+// INIT
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    const saved = localStorage.getItem('bio_user');
+    if (saved) {
+        try { currentUser = JSON.parse(saved); updateUI(); } catch(e) {}
+    }
+    notifications = JSON.parse(localStorage.getItem('bio_notifications') || '[]');
+    updateNotifications();
+    loadAchievements();
+    loadStats();
+    loadRanking();
+    loadCommunity();
+    renderDoctors();
+    renderShop();
+    renderSubscriptions();
+    renderPackages();
+    renderTokens();
+    renderTournaments();
+    loadHealthData();
+    renderCalendar();
+    renderFiles();
+    renderTransactions();
+    updateLevelUI();
+    initCharts();
+    checkAIStatus();
+    setInterval(checkAIStatus, 30000);
+    console.log('🧬 BioEmpiriaV13 ULTRA loaded!');
+    console.log('👤 Admin: CEO / 12345678');
+    console.log('👑 CEO Panel: CEO / 11223344');
+    console.log('🌐 Tillar: O\'zbek, Rus, English, Français, Italiano, Deutsch, Español, العربية, Türkçe, 中文');
+    console.log('💱 Valyutalar: USD, EUR, BTC, ETH, USDT');
+});
+</script>
+
+</body>
+</html>
