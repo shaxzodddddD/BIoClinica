@@ -1,4 +1,4 @@
-﻿import os
+import os
 import json
 import uuid
 from datetime import datetime, timedelta
@@ -12,7 +12,7 @@ app.config['SECRET_KEY'] = 'bioempiria_secret_key_2024'
 CORS(app, origins='*')
 socketio = SocketIO(app, cors_allowed_origins='*', async_mode='threading')
 
-# Gemini API - o'zingizning API kalitingizni qo'ying yoki muhit o'zgaruvchisidan o'qing
+# Gemini API kaliti - muhit o'zgaruvchisidan o'qing
 API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyD2qIh_6F3s3cRz3wUy5xXv2l7n4mK1pQ9")
 genai.configure(api_key=API_KEY)
 
@@ -270,14 +270,15 @@ def handle_send_message(data):
 
 if __name__ == '__main__':
     os.makedirs('uploads', exist_ok=True)
+    port = int(os.environ.get('PORT', 5000))
     print("="*60)
     print("🧬 BioEmpiriaV13 ULTRA Backend Server")
     print("="*60)
-    print(f"📍 Server: http://localhost:5000")
-    print(f"🔗 Health: http://localhost:5000/api/v2/health")
-    print(f"💬 Chat: http://localhost:5000/api/v2/chat")
+    print(f"📍 Server: http://0.0.0.0:{port}")
+    print(f"🔗 Health: http://0.0.0.0:{port}/api/v2/health")
+    print(f"💬 Chat: http://0.0.0.0:{port}/api/v2/chat")
     print("="*60)
     print("👑 CEO Panel: CEO / 11223344")
     print("👤 Admin: CEO / 12345678")
     print("="*60)
-    socketio.run(app, debug=False, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), allow_unsafe_werkzeug=True)
+    socketio.run(app, debug=False, host='0.0.0.0', port=port, allow_unsafe_werkzeug=True)
