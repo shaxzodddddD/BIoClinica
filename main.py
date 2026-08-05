@@ -12,7 +12,7 @@ app.config['SECRET_KEY'] = 'bioempiria_secret_key_2024'
 CORS(app, origins='*')
 socketio = SocketIO(app, cors_allowed_origins='*', async_mode='threading')
 
-# Gemini API kaliti - muhit o'zgaruvchisidan o'qing
+# Gemini API kaliti - Render da Environment variable sifatida qo'shishingiz kerak
 API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyD2qIh_6F3s3cRz3wUy5xXv2l7n4mK1pQ9")
 genai.configure(api_key=API_KEY)
 
